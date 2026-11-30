@@ -21,3 +21,6 @@ package-lock.json
 
 # Ignore files created by MacOS
 .DS_Store
+
+# Local-only custom favicon sources (kept out of git)
+/favicon-custom/

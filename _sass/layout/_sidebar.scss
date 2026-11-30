@@ -76,6 +76,14 @@
   }
 }
 
+.toc-sidebar {
+  margin-bottom: 1em;
+
+  @include breakpoint($large) {
+    @include span(3 of 12);
+  }
+}
+
 
 /*
    Table of contents

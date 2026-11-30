@@ -9,7 +9,7 @@ std::**start_lifetime_as**<T>(ptr) （C++23）提供了一种标准化的方式�
 去padding可通过：
 
 ```
-struct **\__attribute_\_((packed))** PackedData {} // GCC/Clang
+struct **__attribute__((packed))** PackedData {} // GCC/Clang
 ```
 
 ```
@@ -37,7 +37,7 @@ std::vector<bool>里面的坑
 
 
 
-# 《Code\_You\_Didn't\_Write》
+# 《Code_You_Didn't_Write》
 
 新人如何读懂大工程代码。
 

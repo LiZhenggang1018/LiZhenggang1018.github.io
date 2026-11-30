@@ -14,6 +14,13 @@
     @include prefix(0.5 of 12);
   }
 
+  body.no-sidebar & {
+    @include breakpoint($large) {
+      @include span(12 of 12);
+      @include prefix(0 of 12);
+    }
+  }
+
   a {
     text-decoration: underline;
 

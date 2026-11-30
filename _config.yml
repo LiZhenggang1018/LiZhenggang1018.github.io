@@ -3,13 +3,13 @@
 # This config file is meant for settings that affect your entire site, values
 # which you are expected to set up once and rarely need to edit after that.
 # For technical reasons, this file is *NOT* reloaded automatically when you use
-# `jekyll serve -l -H localhost`. If you change this file, please restart the 
+# `jekyll serve -l -H localhost`. If you change this file, please restart the
 # server process.
 
 # Basic Site Settings
 locale                   : "zh-CN"
 site_theme               : "default" # The available themes options are "default", "air", "sunrise", "mint", "dirt" and "contrast"
-title                    : "李正刚的Blog"
+title                    : "李正刚的博客"
 title_separator          : "-"
 name                     : &name "Your Name"
 description              : &description "Your Name's academic portfolio"   # Update this with a general description of your site, this is the default if not overridden by a page
@@ -25,12 +25,12 @@ author:
   # Biographic information
   avatar           : "lzg4.jpg"
   name             : "李正刚"
-  pronouns         : # example: "she/her"  
-  bio              : "手机影像领域软件工程师"
+  pronouns         : # example: "she/her"
+  bio              : "手机影像 软件工程师"
   location         : "中国-上海"
-  employer         : "vivo维沃移动通信有限公司"
+  employer         : "vivo"
   uri              : # URL
-  email            : "lizhenggang1018@126.com" 
+  email            : "lizhenggang1018@126.com"
 
   # Academic websites
   academia         : # URL
@@ -52,8 +52,8 @@ author:
   codepen          : # Username
   dribbble         : # Username
   github           : "LiZhenggang1018"
-  kaggle           : # Username  
-  stackoverflow    : # User number or user number and name (i.e., use "1" or "1/jeff-atwood")    
+  kaggle           : # Username
+  stackoverflow    : # User number or user number and name (i.e., use "1" or "1/jeff-atwood")
 
   # Social media
   artstation       : # Username
@@ -87,7 +87,7 @@ publication_category:
   books:
     title: 'Books'
   manuscripts:
-    title: 'Journal Articles'    
+    title: 'Journal Articles'
   conferences:
     title: 'Conference Papers'
 

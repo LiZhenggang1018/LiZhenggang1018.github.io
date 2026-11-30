@@ -55,6 +55,9 @@ $medium-wide                : 900px !default;
 $large                      : 925px !default;
 $x-large                    : 1280px !default;
 
+/* Maximum content width shared by masthead, main content and footer */
+$content-width              : 1200px !default;
+
 /* ==========================================================================
    Grid
    ========================================================================== */
@@ -70,7 +73,7 @@ $susy: (
     math: fluid,
     output: float,
     gutter-position: after,
-    container: $large,
+    container: $content-width,
     global-box-sizing: border-box,
 );
 

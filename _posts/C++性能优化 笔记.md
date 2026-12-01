@@ -4,12 +4,12 @@
 
 结合相机业务本身，提供软件特性方案、软件基础设施来优化性能。
 
-1. [**分段式拍照&视频**](https://wiki.vivo.xyz/content/2056809)：后处理软件与相机实时出图 功能解耦&时域分离。
+1. [**分段式拍照&视频**](https://github.com/LiZhenggang1018/LiZhenggang1018.github.io/blob/master/_posts/%E5%88%86%E6%AE%B5%E5%BC%8F%E6%8B%8D%E7%85%A7%26%E8%A7%86%E9%A2%91%E8%BD%AF%E4%BB%B6%E6%9E%B6%E6%9E%84.md)：后处理软件与相机实时出图 功能解耦&时域分离。
 2. **内存池**方案：优化malloc()等申请内存性能（更快、更可扩展、更少内存碎片问题）(启动时预分配，热路径禁止 `malloc/new`，自定义 allocator / pool)
-3. [**结构化并发**](https://wiki.vivo.xyz/content/2056815)方案：std::execution将所有任务拆分依赖关系，尽可能所有模块做并发。
-4. 通过[**事件Event机制**](https://wiki.vivo.xyz/content/2056816)（发送者发送消息，接收者注册监听异步回调接收消息触发回调）优化通路延时的事件Event机制。
-5. [**阻塞队列**](https://smartgit.vivo.xyz/gerrit/#/c/13392167/1/camx/vivoutils/DoubleEndedBlockingQueue.h)：生产者-消费者模型中复用资源，避免频繁创建申请资源（如内存）。（安卓BufferQueue）
-6. [**线程池**](https://smartgit.vivo.xyz/gerrit/#/c/13669120/2/camx/vivoutils/MsgQueue/MsgQueue.h)：避免频繁创建线程（new std::thread）的开销，复用线程资源。ThreadPool(size_t threads = std::thread::hardware_concurrency())，工作窃取（Work Stealing）保证负载均衡。
+3. **结构化并发**方案：std::execution将所有任务拆分依赖关系，尽可能所有模块做并发。
+4. 通过**事件Event机制**（发送者发送消息，接收者注册监听异步回调接收消息触发回调）优化通路延时的事件Event机制。
+5. **阻塞队列**：生产者-消费者模型中复用资源，避免频繁创建申请资源（如内存）。（安卓BufferQueue）
+6. **线程池**：避免频繁创建线程（new std::thread）的开销，复用线程资源。ThreadPool(size_t threads = std::thread::hardware_concurrency())，工作窃取（Work Stealing）保证负载均衡。
 7. [**dlopen中Linux全局锁的性能优化**](https://zhuanlan.zhihu.com/p/1930675593118197134)，通过static关键字延伸变量声明周期，以常驻内存换启动性能。
 
 ### 编译优化

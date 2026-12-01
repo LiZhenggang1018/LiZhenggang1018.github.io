@@ -270,7 +270,7 @@ exec::static_thread_pool可以理解为：一个在程序启动时创建固定�
 
 #### 普通拍照配准结构化并发
 
-以手机拍照算法中的RAW域多帧网络融合降噪算法为例，拍照算法的前处理模块中的图像配准算法，包含：多帧raw收集、解压、校验、参考帧选择、灰度化、配准、H矩阵(传导)计算、warp。（参考：[手机拍照RAW域多帧融合算法中的图像配准](https://wiki.vivo.xyz/content/2056824) ）  
+以手机拍照算法中的RAW域多帧网络融合降噪算法为例，拍照算法的前处理模块中的图像配准算法，包含：多帧raw收集、解压、校验、参考帧选择、灰度化、配准、H矩阵(传导)计算、warp。（参考：[手机拍照RAW域多帧融合算法中的图像配准](https://github.com/LiZhenggang1018/LiZhenggang1018.github.io/blob/master/_posts/RAW%E5%9F%9F%E5%A4%9A%E5%B8%A7%E8%9E%8D%E5%90%88%E6%8B%8D%E7%85%A7%E7%AE%97%E6%B3%95%E4%B8%AD%E7%9A%84%E5%9B%BE%E5%83%8F%E9%85%8D%E5%87%86.md) ）  
 将此前处理模块做结构化并发的框架如下：
 
 普通拍照算法多帧raw域图像配准-结构化并发示意图
@@ -340,4 +340,4 @@ sender auto composed_cancellation_example(auto query) {
 - [overload185_sr_examples](https://github.com/lucteo/overload185_sr_examples)  
 - [Concurrency Approaches: Past, Present, and Future](https://accu.org/conf-docs/PDFs_2023/XConcurrencyapproachespastpresentandfuture.pdf)  
 - [Senders/Receivers: An Introduction](https://accu.org/journals/overload/32/184/teodorescu/)
- - [cppcon_20_Taskflow_Parallel and Heterogeneous Task Programming in Modern C++.pdf](https://docs.vivo.xyz/detail/pdf/100119653354?appName=knowledge-server&spaceId=null)
+ - cppcon_20_Taskflow_Parallel and Heterogeneous Task Programming in Modern C++.pdf

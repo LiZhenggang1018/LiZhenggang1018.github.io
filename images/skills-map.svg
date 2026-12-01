@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 824 1116" role="img" aria-labelledby="skills-map-title skills-map-desc" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" id="skills-map-root">
+<title id="skills-map-title">专业技能概览</title>
+<desc id="skills-map-desc">以李政纲为中心，将专业技能按影像领域特性、手机Camera软件、C++、三方库、其它五大方向放射展开的技能地图。</desc>
+  <defs>
+      <style>#skills-map-root { --paper:#ffffff; --ink:#333333; --accent:#2f7f93; }
+      #skills-map-root .wrap { width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+      @media print {
+#skills-map-root .wrap { overflow-x:visible; }
+}</style>
+  </defs>
+<rect x="0" y="0" width="824" height="1116" fill="#ffffff"/>
+<line x1="410.4" y1="568.0" x2="410.4" y2="638" stroke="#333333" stroke-width="1.4" stroke-opacity="0.13"/>
+<line x1="438.25" y1="561.39" x2="542.4" y2="768.5" stroke="#333333" stroke-width="1.4" stroke-opacity="0.13"/>
+<line x1="436.88" y1="449.94" x2="542.4" y2="226.5" stroke="#333333" stroke-width="1.4" stroke-opacity="0.13"/>
+<line x1="384.64" y1="449.6" x2="278.4" y2="217.0" stroke="#333333" stroke-width="1.4" stroke-opacity="0.13"/>
+<line x1="381.54" y1="560.87" x2="278.4" y2="757.0" stroke="#333333" stroke-width="1.4" stroke-opacity="0.13"/>
+<circle cx="410.4" cy="506.0" r="62" fill="#2f7f93" stroke="#2f7f93" stroke-width="1.6" fill-opacity="0.10"/>
+<text x="410.4" y="500.0" text-anchor="middle" font-size="16" font-weight="600" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">专业技能</text>
+<text x="410.4" y="521.0" text-anchor="middle" font-size="10.5" fill="#5b5f66" font-family="'Cascadia Code','Consolas','Courier New',monospace" letter-spacing="0.12em">SKILL MAP</text>
+<rect x="308.1" y="638" width="204.6" height="429" rx="8" fill="#ffffff" stroke="#333333" stroke-width="1" stroke-opacity="0.13"/>
+<rect x="308.1" y="638" width="204.6" height="32" rx="8" fill="#2f7f93" fill-opacity="0.10"/>
+<rect x="308.1" y="662" width="204.6" height="8" fill="#2f7f93" fill-opacity="0.10"/>
+<text x="318.1" y="658.0" font-size="10" fill="#2f7f93" font-family="'Cascadia Code','Consolas','Courier New',monospace" font-weight="600">01</text>
+<text x="338.1" y="659.0" font-size="15" font-weight="600" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">影像领域特性</text>
+<rect x="322.1" y="700" width="128.0" height="29" rx="5" fill="#ffffff" stroke="#333333" stroke-width="0.9" stroke-opacity="0.13"/>
+<text x="332.1" y="717" font-size="12" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" xml:space="preserve">相机拍照人像后处理</text>
+<rect x="322.1" y="736" width="128.0" height="29" rx="5" fill="#ffffff" stroke="#333333" stroke-width="0.9" stroke-opacity="0.13"/>
+<text x="332.1" y="753" font-size="12" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" xml:space="preserve">相机拍照夜景后处理</text>
+<rect x="322.1" y="772" width="176.6" height="29" rx="5" fill="#ffffff" stroke="#333333" stroke-width="0.9" stroke-opacity="0.13"/>
+<text x="332.1" y="789" font-size="12" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" xml:space="preserve">两段式拍照+视频+Livephoto</text>
+<rect x="322.1" y="808" width="79.4" height="29" rx="5" fill="#ffffff" stroke="#333333" stroke-width="0.9" stroke-opacity="0.13"/>
+<text x="332.1" y="825" font-size="12" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" xml:space="preserve">AF&amp;AE&amp;AWB</text>
+<rect x="322.1" y="844" width="68.0" height="29" rx="5" fill="#ffffff" stroke="#333333" stroke-width="0.9" stroke-opacity="0.13"/>
+<text x="332.1" y="861" font-size="12" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" xml:space="preserve">可变光圈</text>
+<rect x="322.1" y="880" width="80.0" height="29" rx="5" fill="#ffffff" stroke="#333333" stroke-width="0.9" stroke-opacity="0.13"/>
+<text x="332.1" y="897" font-size="12" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" xml:space="preserve">面阵多光谱</text>
+<rect x="322.1" y="916" width="152.0" height="29" rx="5" fill="#ffffff" stroke="#333333" stroke-width="0.9" stroke-opacity="0.13"/>
+<text x="332.1" y="933" font-size="12" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" xml:space="preserve">拍照算法结构化并发框架</text>
+<rect x="322.1" y="952" width="68.0" height="29" rx="5" fill="#ffffff" stroke="#333333" stroke-width="0.9" stroke-opacity="0.13"/>
+<text x="332.1" y="969" font-size="12" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" xml:space="preserve">图库编辑</text>
+<rect x="322.1" y="988" width="116.0" height="29" rx="5" fill="#ffffff" stroke="#333333" stroke-width="0.9" stroke-opacity="0.13"/>
+<text x="332.1" y="1005" font-size="12" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" xml:space="preserve">图像、视频编解码</text>
+<rect x="322.1" y="1024" width="92.0" height="29" rx="5" fill="#ffffff" stroke="#333333" stroke-width="0.9" stroke-opacity="0.13"/>
+<text x="332.1" y="1041" font-size="12" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" xml:space="preserve">图像配准算法</text>
+<rect x="542.4" y="626" width="186.6" height="285" rx="8" fill="#ffffff" stroke="#333333" stroke-width="1" stroke-opacity="0.13"/>
+<rect x="542.4" y="626" width="186.6" height="32" rx="8" fill="#2f7f93" fill-opacity="0.10"/>
+<rect x="542.4" y="650" width="186.6" height="8" fill="#2f7f93" fill-opacity="0.10"/>
+<text x="552.4" y="646.0" font-size="10" fill="#2f7f93" font-family="'Cascadia Code','Consolas','Courier New',monospace" font-weight="600">02</text>
+<text x="572.4" y="647.0" font-size="15" font-weight="600" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">手机Camera软件</text>
+<rect x="556.4" y="688" width="111.8" height="29" rx="5" fill="#ffffff" stroke="#333333" stroke-width="0.9" stroke-opacity="0.13"/>
+<text x="566.4" y="705" font-size="12" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" xml:space="preserve">海思平台相机HAL</text>
+<rect x="556.4" y="724" width="111.8" height="29" rx="5" fill="#ffffff" stroke="#333333" stroke-width="0.9" stroke-opacity="0.13"/>
+<text x="566.4" y="741" font-size="12" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" xml:space="preserve">高通平台相机HAL</text>
+<rect x="556.4" y="760" width="107.6" height="29" rx="5" fill="#ffffff" stroke="#333333" stroke-width="0.9" stroke-opacity="0.13"/>
+<text x="566.4" y="777" font-size="12" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" xml:space="preserve">MTK平台相机HAL</text>
+<rect x="556.4" y="796" width="158.6" height="29" rx="5" fill="#ffffff" stroke="#333333" stroke-width="0.9" stroke-opacity="0.13"/>
+<text x="566.4" y="813" font-size="12" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" xml:space="preserve">拍照&amp;视频后处理算法集成</text>
+<rect x="556.4" y="832" width="53.0" height="29" rx="5" fill="#ffffff" stroke="#333333" stroke-width="0.9" stroke-opacity="0.13"/>
+<text x="566.4" y="849" font-size="12" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" xml:space="preserve">Linux</text>
+<rect x="556.4" y="868" width="125.6" height="29" rx="5" fill="#ffffff" stroke="#333333" stroke-width="0.9" stroke-opacity="0.13"/>
+<text x="566.4" y="885" font-size="12" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" xml:space="preserve">AIDL&amp;IPC&amp;Selinux</text>
+<rect x="542.4" y="67" width="232.2" height="319" rx="8" fill="#ffffff" stroke="#333333" stroke-width="1" stroke-opacity="0.13"/>
+<rect x="542.4" y="67" width="232.2" height="32" rx="8" fill="#2f7f93" fill-opacity="0.10"/>
+<rect x="542.4" y="91" width="232.2" height="8" fill="#2f7f93" fill-opacity="0.10"/>
+<text x="552.4" y="87.0" font-size="10" fill="#2f7f93" font-family="'Cascadia Code','Consolas','Courier New',monospace" font-weight="600">03</text>
+<text x="572.4" y="88.0" font-size="15" font-weight="600" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">C++</text>
+<rect x="556.4" y="129" width="176.6" height="46" rx="5" fill="#ffffff" stroke="#333333" stroke-width="0.9" stroke-opacity="0.13"/>
+<text x="566.4" y="146" font-size="12" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" xml:space="preserve">精通C++11/14/17，了解部分</text>
+<text x="566.4" y="163" font-size="12" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" xml:space="preserve">20&amp;26</text>
+<rect x="556.4" y="182" width="204.2" height="46" rx="5" fill="#ffffff" stroke="#333333" stroke-width="0.9" stroke-opacity="0.13"/>
+<text x="566.4" y="199" font-size="12" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" xml:space="preserve">模板+多线程+Sender&amp;Receiver模</text>
+<text x="566.4" y="216" font-size="12" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" xml:space="preserve">型（std::execution）</text>
+<rect x="556.4" y="235" width="101.0" height="29" rx="5" fill="#ffffff" stroke="#333333" stroke-width="0.9" stroke-opacity="0.13"/>
+<text x="566.4" y="252" font-size="12" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" xml:space="preserve">编译（mk+gn）</text>
+<rect x="556.4" y="271" width="68.0" height="29" rx="5" fill="#ffffff" stroke="#333333" stroke-width="0.9" stroke-opacity="0.13"/>
+<text x="566.4" y="288" font-size="12" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" xml:space="preserve">性能优化</text>
+<rect x="556.4" y="307" width="46.4" height="29" rx="5" fill="#ffffff" stroke="#333333" stroke-width="0.9" stroke-opacity="0.13"/>
+<text x="566.4" y="324" font-size="12" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" xml:space="preserve">ASAN</text>
+<rect x="556.4" y="343" width="53.0" height="29" rx="5" fill="#ffffff" stroke="#333333" stroke-width="0.9" stroke-opacity="0.13"/>
+<text x="566.4" y="360" font-size="12" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" xml:space="preserve">GTest</text>
+<rect x="103.68" y="48" width="174.72" height="338" rx="8" fill="#ffffff" stroke="#333333" stroke-width="1" stroke-opacity="0.13"/>
+<rect x="103.68" y="48" width="174.72" height="32" rx="8" fill="#2f7f93" fill-opacity="0.10"/>
+<rect x="103.68" y="72" width="174.72" height="8" fill="#2f7f93" fill-opacity="0.10"/>
+<text x="113.68" y="68.0" font-size="10" fill="#2f7f93" font-family="'Cascadia Code','Consolas','Courier New',monospace" font-weight="600">04</text>
+<text x="133.68" y="69.0" font-size="15" font-weight="600" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">三方库</text>
+<rect x="117.68" y="110" width="59.6" height="29" rx="5" fill="#ffffff" stroke="#333333" stroke-width="0.9" stroke-opacity="0.13"/>
+<text x="127.68" y="127" font-size="12" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" xml:space="preserve">OpenCV</text>
+<rect x="117.68" y="146" width="59.6" height="29" rx="5" fill="#ffffff" stroke="#333333" stroke-width="0.9" stroke-opacity="0.13"/>
+<text x="127.68" y="163" font-size="12" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" xml:space="preserve">OpenCL</text>
+<rect x="117.68" y="182" width="105.8" height="29" rx="5" fill="#ffffff" stroke="#333333" stroke-width="0.9" stroke-opacity="0.13"/>
+<text x="127.68" y="199" font-size="12" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" xml:space="preserve">Nlohmann_json</text>
+<rect x="117.68" y="218" width="119.0" height="46" rx="5" fill="#ffffff" stroke="#333333" stroke-width="0.9" stroke-opacity="0.13"/>
+<text x="127.68" y="235" font-size="12" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" xml:space="preserve">stdexec(C++26</text>
+<text x="127.68" y="252" font-size="12" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" xml:space="preserve">std::execution)</text>
+<rect x="117.68" y="271" width="86.0" height="29" rx="5" fill="#ffffff" stroke="#333333" stroke-width="0.9" stroke-opacity="0.13"/>
+<text x="127.68" y="288" font-size="12" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" xml:space="preserve">jpeg_turbo</text>
+<rect x="117.68" y="307" width="146.72" height="29" rx="5" fill="#ffffff" stroke="#333333" stroke-width="0.9" stroke-opacity="0.13"/>
+<text x="127.68" y="324" font-size="12" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" xml:space="preserve">media_codec &amp; FFmpeg</text>
+<rect x="117.68" y="343" width="53.0" height="29" rx="5" fill="#ffffff" stroke="#333333" stroke-width="0.9" stroke-opacity="0.13"/>
+<text x="127.68" y="360" font-size="12" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" xml:space="preserve">capnp</text>
+<rect x="48.0" y="626" width="230.4" height="262" rx="8" fill="#ffffff" stroke="#333333" stroke-width="1" stroke-opacity="0.13"/>
+<rect x="48.0" y="626" width="230.4" height="32" rx="8" fill="#2f7f93" fill-opacity="0.10"/>
+<rect x="48.0" y="650" width="230.4" height="8" fill="#2f7f93" fill-opacity="0.10"/>
+<text x="58.0" y="646.0" font-size="10" fill="#2f7f93" font-family="'Cascadia Code','Consolas','Courier New',monospace" font-weight="600">05</text>
+<text x="78.0" y="647.0" font-size="15" font-weight="600" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">其它</text>
+<rect x="62.0" y="688" width="176.0" height="46" rx="5" fill="#ffffff" stroke="#333333" stroke-width="0.9" stroke-opacity="0.13"/>
+<text x="72.0" y="705" font-size="12" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" xml:space="preserve">编程语言：了解</text>
+<text x="72.0" y="722" font-size="12" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" xml:space="preserve">C/matlab/java/python等。</text>
+<rect x="62.0" y="741" width="200.0" height="63" rx="5" fill="#ffffff" stroke="#333333" stroke-width="0.9" stroke-opacity="0.13"/>
+<text x="72.0" y="758" font-size="12" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" xml:space="preserve">其他领域：计算机视觉、2D/3D成</text>
+<text x="72.0" y="775" font-size="12" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" xml:space="preserve">像硬件、算法建模、图像视频处理</text>
+<text x="72.0" y="792" font-size="12" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" xml:space="preserve">等领域专业知识。</text>
+<rect x="62.0" y="811" width="202.4" height="63" rx="5" fill="#ffffff" stroke="#333333" stroke-width="0.9" stroke-opacity="0.13"/>
+<text x="72.0" y="828" font-size="12" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" xml:space="preserve">外语能力：英语6级628，熟练的英</text>
+<text x="72.0" y="845" font-size="12" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" xml:space="preserve">文文献读写与口语表达，丰富的海</text>
+<text x="72.0" y="862" font-size="12" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" xml:space="preserve">外供应商交流合作经验。</text>
+</svg>

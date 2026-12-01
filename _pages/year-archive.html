@@ -1,7 +1,7 @@
 ---
 layout: archive
 permalink: /year-archive/
-title: "Blog posts"
+title: "目录"
 seo_title: "李正刚的Blog"
 author_profile: true
 redirect_from:
@@ -9,12 +9,9 @@ redirect_from:
 ---
 
 {% include base_path %}
-{% capture written_year %}'None'{% endcapture %}
-{% for post in site.posts reversed %}
-  {% capture year %}{{ post.date | date: '%Y' }}{% endcapture %}
-  {% if year != written_year %}
-    <h2 id="{{ year | slugify }}" class="archive__subtitle">{{ year }}</h2>
-    {% capture written_year %}{{ year }}{% endcapture %}
-  {% endif %}
-  {% include archive-single.html show_meta=false show_excerpt=false plain_title=true %}
-{% endfor %}
+- [C++协程&执行器优化相机HAL性能](https://github.com/LiZhenggang1018/LiZhenggang1018.github.io/blob/master/_posts/C++协程%26执行器优化相机HAL性能.md)
+- [分段式拍照&视频软件架构](https://github.com/LiZhenggang1018/LiZhenggang1018.github.io/blob/master/_posts/分段式拍照%26视频软件架构.md)
+- [C++性能优化 笔记](https://github.com/LiZhenggang1018/LiZhenggang1018.github.io/blob/master/_posts/C++性能优化%20笔记.md)
+- [RAW域多帧融合拍照算法中的图像配准](https://github.com/LiZhenggang1018/LiZhenggang1018.github.io/blob/master/_posts/RAW域多帧融合拍照算法中的图像配准.md)
+- [可变光圈](https://github.com/LiZhenggang1018/LiZhenggang1018.github.io/blob/master/_posts/可变光圈.md)
+- [CppCon2025 笔记](https://github.com/LiZhenggang1018/LiZhenggang1018.github.io/blob/master/_posts/CppCon2025%20笔记.md)

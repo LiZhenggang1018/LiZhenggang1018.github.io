@@ -79,4 +79,4 @@ IPC/跨进程（进程运行在不同的软件环境：如Linux+Clang & MacOs+Cl
 
 开源地址：
 
-[https://github.com/ximicpp/XOffsetDatastructure](https://github.com/ximicpp/XOffsetDatastructure)
+[XOffset 数据结构](https://github.com/ximicpp/XOffsetDatastructure)

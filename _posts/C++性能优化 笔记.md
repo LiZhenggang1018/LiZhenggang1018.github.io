@@ -1,12 +1,3 @@
----
-title: 'C++性能优化 笔记'
-date: 2026-01-03
-permalink: /posts/2026/01/blog-post-3/
-tags:
-  - C++
-  - C++性能优化
-  - category2
----
 ## 性能优化措施
 
 ### 特性方案

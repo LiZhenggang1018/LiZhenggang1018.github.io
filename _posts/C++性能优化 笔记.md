@@ -14,37 +14,37 @@
 
 ### 编译优化
 
-1. 编译选项**-O3**（比常用略激进，推荐）/ **-O2**（常用，推荐）。部分场景考虑**-Ofast**（比-O3更激进，启用**-ffast-math**会加速浮点数计算但浮点数精度有微小差异，对浮点数精度要求高场景谨慎使用）
+1. 编译选项`-O3`（比常用略激进，推荐）/ `-O2`（常用，推荐）。部分场景考虑`-Ofast`（比-O3更激进，启用`-ffast-math`会加速浮点数计算但浮点数精度有微小差异，对浮点数精度要求高场景谨慎使用）
 
 Ofast > O3 > O2 > O1 > O0
 
 明确哪些优化编译器在打开优化选项时会自动帮程序员做（如：变乘法操作为移位&加法的混合，提取公共表达式，for循环的逐元素赋零改成memset_s清零、循环展开-funroll-loops等），不需要自行手动优化（[Compiler Explorer 在线编译工具](https://godbolt.org/) 查看编译优化结果）。
 
 1. inline内联：
-   1. LOCAL_CFLAGS += **-O3 -finline-functions -finline-small-functions**
-   2. **attribute((always_inline))**提示内联，
-   3. **attribute((noinline))**防止意外内联
+   1. LOCAL_CFLAGS += `-O3 -finline-functions -finline-small-functions`
+   2. `attribute((always_inline))`提示内联，
+   3. `attribute((noinline))`防止意外内联
    4. （虚函数会禁止内联，这是虚函数主要性能开销点而非虚表）
-2. **-ftree-vectorize**：启用编译器的自动向量化，分析并将代码中的循环等结构转成SIMD指令的向量化代码。（-O3默认开启）
+2. `-ftree-vectorize`：启用编译器的自动向量化，分析并将代码中的循环等结构转成SIMD指令的向量化代码。（-O3默认开启）
 3. 分支预测帮助编译器执行分支优化：
-   1. **[[likely]] [[unlikely]] **（C++20）修饰分支/代码块。
-   2. **builtin_expect(!!(x), 1) builtin_expect(!!(x), 0) ** (C++20之前)
-   3. **attribute((hot))和attribute((cold))**修饰函数声明标记整个函数的调用频率。
-   4. **[[assume]]** （C++23）条件假设承诺（程序执行到此处时表达式必为真）,消除不可能分支。
+   1. `[[likely]]` `[[unlikely]]`（C++20）修饰分支/代码块。
+   2. `builtin_expect(!!(x), 1)` `builtin_expect(!!(x), 0)` (C++20之前)
+   3. `attribute((hot))`和`attribute((cold))`修饰函数声明标记整个函数的调用频率。
+   4. `[[assume]]` （C++23）条件假设承诺（程序执行到此处时表达式必为真）,消除不可能分支。
 4. 编译期计算，部分计算运行时上移到编译时（声明**constexpr**变量/函数，**constinit,consteval, if constexpr()**）
 5. **禁用volatile**：volatile关键字会禁止编译器优化/重排，基本上别用（很多时候起不到线程安全的目的，线程安全用atomic保证）。
 6. 编译项中关闭部分有开销的特性，如：
-   1. 关闭异常exception，**-fno-exceptions**
-   2. 关闭RTTI编译项。**-fno-rtti**（坏处：依赖RTTI的C++标准特性（typeid()、type_info（）**、**dynamic_cast（））缺失）
+   1. 关闭异常exception，`-fno-exceptions`
+   2. 关闭RTTI编译项。`-fno-rtti`（坏处：依赖RTTI的C++标准特性（typeid()、type_info（）、dynamic_cast（））缺失）
 7. PGO（Profile-Guided Optimization，配置文件引导优化）：基于运行时数据的编译器优化技术，通过收集程序在实际运行中的行为数据来指导编译器做出更精准的优化决策（内联、分支预测、代码布局等）。
-8. LTO链接时优化：**-flto**
+8. LTO链接时优化：`-flto`
 9. 特定CPU专属定制、不可移植的优化：
-   1. **-march=native** ：探测CPU支持的指令集并优化
-   2. **-mtune=native**：针对CPU的微架构做性能调优。
+   1. `-march=native` ：探测CPU支持的指令集并优化
+   2. `-mtune=native`：针对CPU的微架构做性能调优。
 10. 代码添加关键字帮助编译器做优化
     1. **noexcept**承诺不抛异常：让标准库敢用移动代替拷贝，编译器更敢内联。
        1. 给自定义类型的移动构造/赋值、swap 加上 noexcept，可以显著提升 vector、deque 等容器扩容时的性能。（标准库的策略是：若移动构造函数标记为 noexcept，则用移动；否则改用拷贝，即使拷贝更慢。）
-    2. **__restrict**：保证指针不别名，解锁自动向量化：**__restrict **或 **restrict**承诺此指针所指向的内存，只由该指针访问，不与任何其他指针重叠。编译器可以：
+    2. `__restrict`：保证指针不别名，解锁自动向量化：`__restrict`或 `restrict`承诺此指针所指向的内存，只由该指针访问，不与任何其他指针重叠。编译器可以：
        1. 将循环向量化，用 SIMD 指令并行处理。
        2. 重排指令，软件流水线，大幅提升吞吐量。
     3. **final**：干掉虚表跳转，直接内联：final用于声明类不可被继承/虚函数不可被override，可以消除间接调用（devirtualization），直接跳到具体函数实现，甚至将该函数体完全内联到调用点。
@@ -114,15 +114,15 @@ Ofast > O3 > O2 > O1 > O0
 
 ### 优化so大小
 
-1. 优化代码大小：**-Os**（比-O2保守，关注的是产生最小so文件）；**-Oz** 更激进
+1. 优化代码大小：`-Os`（比-O2保守，关注的是产生最小so文件）；`-Oz` 更激进
 2. 导出符号可见性控制：
 	1. .mk文件声明默认不导出-**fvisibility**=**hidden**  
 	2. .h/.cpp文件中attribute((visibility("default")))定向导出符号  
 	3. 使用版本脚本精确控制导出符号。
-3. 链接器移除未使用的代码：**-ffunction-sections -fdata-sections**
-4. 编译时去除符号信息（等同于strip）：**-s -DNDEBUG**
+3. 链接器移除未使用的代码：`-ffunction-sections -fdata-sections`
+4. 编译时去除符号信息（等同于strip）：`-s -DNDEBUG`
 5. 涉及模板时，[**thin-template**](https://github.com/xiaoweiChen/Cpp-Templates-2nd)用于减少模板代码膨胀（将模板的公共部分提取到非模板基类中，减少模板实例化产生的冗余代码量）。
-6. **EBO**（Empty Base Optimization）空基类优化、**[[no_unique_address]] ** 等（C++20）
+6. `EBO`（Empty Base Optimization）空基类优化、`[[no_unique_address]]` 等（C++20）
 
 ### 三方数学库
 

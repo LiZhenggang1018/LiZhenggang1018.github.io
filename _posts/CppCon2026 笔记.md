@@ -32,9 +32,9 @@ profile
 
 • 用于标识此前未初始化的内存现已完成初始化的函数
 
-• `T* **now_init**(T* p [[ref_to_uninit]]);`：断言 `*p` 已完成初始化
+• `T* now_init(T* p [[ref_to_uninit]]);`：断言 `*p` 已完成初始化
 
-• `T* **now_uninit** [[ref_to_uninit]] (T* p);`：断言 `*p` 现处于未初始化状态
+• `T* now_uninit [[ref_to_uninit]] (T* p);`：断言 `*p` 现处于未初始化状态
 
 • 命名空间作用域内的静态对象（namespace static）必须在编译期或链接期完成初始化
 
@@ -104,7 +104,7 @@ const 函数不会导致失效
 
 **[[not_invalidating]]**：该参数不会被当前函数导致失效
 
-**[[owner]]**：该指针必须被释放（delete）或传递给其他所有者
+[[owner]]：该指针必须被释放（delete）或传递给其他所有者
 
 属性总是出现在其所修饰的名称之后
 
@@ -130,13 +130,13 @@ return **no_dangling**(factory.create_widget()); // 所创建的 widget 并不�
 
 在更高层级，我们使用所有权抽象（RAII）；
 
-在低层级，我们标记持所有权的（一般是旧的C风格库）指针**[[owner]]**
+在低层级，我们标记持所有权的（一般是旧的C风格库）指针[[owner]]
 
-使用 **[[owner]]** 来明确资源句柄的实现方式，防止资源泄漏
+使用 [[owner]] 来明确资源句柄的实现方式，防止资源泄漏
 
 class Int_vec {
 
-int* elem **[[owner]];**
+int* elem [[owner]];
 
 int sz;
 
@@ -158,7 +158,7 @@ int_vec(int s) : elem{new int[s]}, sz{s} {}
 
 将 [[owner]] 赋值给另一个 [[owner]] 会转移销毁责任，并留下一个非 [[owner]]
 
-void use(int* p, int* q **[[owner]]**)
+void use(int* p, int* q [[owner]])
 
 {
 
@@ -176,7 +176,7 @@ void f()
 
 int* p = new int{7}; // **error: throws away [[owner]] attribute**
 
-int* q **[[owner]]** = new int{7};
+int* q [[owner]] = new int{7};
 
 use(p,q);
 

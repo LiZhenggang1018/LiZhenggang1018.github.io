@@ -34,7 +34,7 @@ redirect_from:
 - 2019 P30 人像拍照、美肤拍照、AIColor拍照后处理软件
 - 2018~17 P30&Mate20 ToF/结构光 3D小物体建模算法，光学仿真算法工程师
 
-## ![](images/cv-1796130335714.jpg)
+![项目简介](/images/cv-project-overview.jpg){: .align-center width="1200" height="1525" loading="lazy" decoding="async"}
 
 ## 专业技能
 

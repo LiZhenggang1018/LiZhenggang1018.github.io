@@ -1,13 +1,3 @@
----
-title: 'CppCon2026 学习笔记'
-date: 2026-01-07
-author: 李正刚
-permalink: /posts/2026/01/blog-post-7/
-tags:
-  - C++
-  - C++26
-  - C++20
----
 ## 《Profiles_for_Simplicity_and_Guarantees》By Bjarne Stroustrup
 
 profile

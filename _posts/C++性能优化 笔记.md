@@ -18,7 +18,7 @@
 
 Ofast > O3 > O2 > O1 > O0
 
-明确哪些优化编译器在打开优化选项时会自动帮程序员做（如：变乘法操作为移位&加法的混合，提取公共表达式，for循环的逐元素赋零改成memset_s清零、循环展开-funroll-loops等），不需要自行手动优化（[https://godbolt.org](https://godbolt.org/) 查看编译优化结果）。
+明确哪些优化编译器在打开优化选项时会自动帮程序员做（如：变乘法操作为移位&加法的混合，提取公共表达式，for循环的逐元素赋零改成memset_s清零、循环展开-funroll-loops等），不需要自行手动优化（[Compiler Explorer 在线编译工具](https://godbolt.org/) 查看编译优化结果）。
 
 1. inline内联：
    1. LOCAL_CFLAGS += **-O3 -finline-functions -finline-small-functions**

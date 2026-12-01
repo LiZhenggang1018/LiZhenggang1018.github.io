@@ -16,3 +16,4 @@ redirect_from:
 - [CppCon2025 笔记](https://github.com/LiZhenggang1018/LiZhenggang1018.github.io/blob/master/_posts/CppCon2025%20笔记.md)
 - [影像软件领域的IPD开发流程实践、软件设计文档上的一些参考](https://github.com/LiZhenggang1018/LiZhenggang1018.github.io/blob/master/_posts/影像软件领域的IPD开发流程实践、软件设计文档上的一些参考.md)
 - [CppCon2026 笔记](https://github.com/LiZhenggang1018/LiZhenggang1018.github.io/blob/master/_posts/CppCon2026%20笔记.md)
+- [CppCon2026 笔记_续](https://github.com/LiZhenggang1018/LiZhenggang1018.github.io/blob/master/_posts/CppCon2026%20笔记_续.md)

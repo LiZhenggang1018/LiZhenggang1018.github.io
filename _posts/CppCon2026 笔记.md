@@ -20,15 +20,15 @@ profile
 
 • 初始化规范属性
 
-• **[[uninit]]**：对象在使用前必须进行初始化
+• `[[uninit]]`：对象在使用前必须进行初始化
 
-• **[[ref_to_uninit]]**：必须指向一个 [[uninit]] 对象
+• `[[ref_to_uninit]]`：必须指向一个 [[uninit]] 对象
 
-• **[[must_init]]**：一种必须被初始化的 [[ref_to_uninit]]
+• `[[must_init]]`：一种必须被初始化的 [[ref_to_uninit]]
 
 • 属性标注在所修饰名称之后
 
-• 对 **[[ref_to_uninit]]** 进行类型转换（cast）后，结果仍为 [[ref_to_uninit]]
+• 对 `[[ref_to_uninit]]` 进行类型转换（cast）后，结果仍为 [[ref_to_uninit]]
 
 • 用于标识此前未初始化的内存现已完成初始化的函数
 
@@ -102,7 +102,7 @@ const 函数不会导致失效
 
 失效分析属性
 
-**[[not_invalidating]]**：该参数不会被当前函数导致失效
+`[[not_invalidating]]`：该参数不会被当前函数导致失效
 
 [[owner]]：该指针必须被释放（delete）或传递给其他所有者
 
@@ -174,7 +174,7 @@ void f()
 
 {
 
-int* p = new int{7}; // **error: throws away [[owner]] attribute**
+int* p = new int{7}; // `error: throws away [[owner]] attribute`
 
 int* q [[owner]] = new int{7};
 
@@ -182,7 +182,7 @@ use(p,q);
 
 *p = 7;
 
-delete q; // **error: [[ovner]] responsibility passed to use()**
+delete q; // `error: [[ovner]] responsibility passed to use()`
 
 }
 

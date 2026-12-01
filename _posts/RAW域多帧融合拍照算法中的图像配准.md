@@ -2,7 +2,7 @@
 
 手机拍照一般采用RAW域多帧AI网络融合降噪&HDR算法（RAW域： MFNR Multi Frame Noise Reduction， MFHDR Multi Frame High Dynamic Range）
 
-多帧参考：[《understanding the in camera rendering pipeline and the role of ai deep learning_ICCV2023》](https://wiki.vivo.xyz/content/2056825)  P218  ISPs with multi-frame (burst) imaging 章
+多帧参考：《understanding the in camera rendering pipeline and the role of ai deep learning_ICCV2023》  P218  ISPs with multi-frame (burst) imaging 章
 
 一般拍照流程为：
 
@@ -62,8 +62,8 @@
 6. Gaussian Filter：基于5*5的高斯滤波核做中等平滑去噪（使用 σ=1.0 计算并归一化后的 5x5 高斯核，后续Shi-Tomasi角点检测（or梯度检测）对噪声敏感，需求高斯平滑预处理来保证特征检测重复率（Repeatability），高斯滤波器是唯一的可分离的圆对称滤波器。）
 7. 角点检测 +RotatedBRIEF描述符计算：参考帧与待配准帧做完预处理后，再分别进行角点检测。  
 		整体流程可参考：
-	- 《[计算机视觉:算法与应用](https://wiki.vivo.xyz/content/2056825)》第一版 chapter6
-	- 《[视觉SLAM14讲](https://wiki.vivo.xyz/content/2056825)》chapter7。  
+	- 《计算机视觉:算法与应用》第一版 chapter6
+	- 《视觉SLAM14讲》chapter7。  
 		考虑采用Shi-Tomasi 角点检测算法（[《good features to track》](https://ieeexplore.ieee.org/document/323794) 以及 [cv2.goodFeaturesToTrack()](https://opencv24-python-tutorials.readthedocs.io/en/latest/py_tutorials/py_feature2d/py_shi_tomasi/py_shi_tomasi.html)），Shi-Tomasi 在Harris 角点检测算法（满足平移、旋转不变性，注意：不满足尺寸/缩放不变性）的基础上进行了优化，改进了角点响应函数（RHarris=det(M)−k⋅(trace(M))2  修改为 RShi-Tomasi=min(λ1,λ2)），以结构张量/自相关矩阵的最小特征值作为响应函数，实现了更鲁棒、参数更直观的角点检测。
 	- 图像分块检测：将参考帧分成大小相同的M*M个块（M典型值16），在每个块里检测最多3个角点，保证每个角点之间横向和纵向距离最小为11（NMS/Non Maximum Suppression筛选出稳健且分布均匀的角点）。
 	- tomasi角点 转换成 KeyPoint（octave == 0 ；size == 1.0； 在原图；无尺寸不变性）。
@@ -150,7 +150,7 @@ EDOF场景下，出7\~9个N帧（不涉及变曝光帧，出帧过程中不断�
 
 基于C++20 协程与Nvidia stdexec结构化并发库（C++26 std::execution），将上文中的多帧拍照融合算法的前处理子模块执行结构化并发（简单理解为：先描述异步任务依赖关系图，然后提交异步任务，含8个线程的work-stealing线程池不断并发调度各计算协程/Coroutine函数），能够提升拍照算法性能。
 
-参考：《[C++20协程与C++26 std::execution结构化并发在相机性能优化中的应用](https://wiki.vivo.xyz/content/2056815)》   中 《普通拍照配准结构化并发》章节。
+参考：《C++20协程与C++26 std::execution结构化并发在相机性能优化中的应用》   中 《普通拍照配准结构化并发》章节。
 
 ### 其他：
 

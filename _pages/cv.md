@@ -54,7 +54,7 @@ redirect_from:
 
 # 专业技能
 
-![专业技能概览]({{ base_path }}/images/skills-map.png)
+![专业技能概览]({{ base_path }}/images/skills-map.svg)
 
 * 影像领域特性
   * 相机拍照人像后处理

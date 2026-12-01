@@ -8,7 +8,6 @@ redirect_from:
   - /wordpress/blog-posts/
 ---
 
-{% include base_path %}
 - [C++协程&执行器优化相机HAL性能](https://github.com/LiZhenggang1018/LiZhenggang1018.github.io/blob/master/_posts/C++协程%26执行器优化相机HAL性能.md)
 - [分段式拍照&视频软件架构](https://github.com/LiZhenggang1018/LiZhenggang1018.github.io/blob/master/_posts/分段式拍照%26视频软件架构.md)
 - [C++性能优化 笔记](https://github.com/LiZhenggang1018/LiZhenggang1018.github.io/blob/master/_posts/C++性能优化%20笔记.md)

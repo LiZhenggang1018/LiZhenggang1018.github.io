@@ -1,8 +1,8 @@
 ## Back_To_Basics_Code_Review
 
 微软Edge浏览器开发人员讲述利用clang-tidy 静态检查项 可以在编译期 方便识别 代码中不规范。
-**-Wswitch -Wswitch-enum -Wrange-loop-construct -Wpessimizing-move**
-**-Wunused-variable -Wunused-parameter -Wunused-private-field -Wreorder-ctor -Wreturn-type**
+`-Wswitch -Wswitch-enum -Wrange-loop-construct -Wpessimizing-move`
+`-Wunused-variable -Wunused-parameter -Wunused-private-field -Wreorder-ctor -Wreturn-type`
 
 ## Back_To_Basics_Concepts
 
@@ -35,7 +35,7 @@ Bjarne Stroustrup 讲述：Concept设计原则、语义、使用指南、用于�
 ## Could_We_Handle_An_ABI_Break_Today
 
 C++编译产物的ABI兼容问题（如：C++26编译产物想link到另一个C++23编译二进制文件）。
-参考abseil，用**cpp版本宏（__cplusplus）**、**预定义特性宏**、**__has_include** 来在选择不同版本API，这样可以保证不同编译环境 共用一套头文件 是安全的。
+参考abseil，用cpp版本宏（`__cplusplus`）、预定义特性宏、`__has_include` 来在选择不同版本API，这样可以保证不同编译环境 共用一套头文件 是安全的。
 其他方法：三方包管理器如vcpkg connan, 或者直接build from source
 
 ## Cache_Friendly_Cpp
@@ -55,7 +55,7 @@ taskflow库作者讲述：基于任务并行Task-Parallel Programming思想的�
 使用引用、视图（std::string_view std::span）
 数据移到编译期处理
 通过如下编译器检查项+ ClangTidy check是否有**多余拷贝**：
-**-Wexit-time-destructors -Wglobal-constructors -Wpessimizing-move -Wrange-loop-construct -Wall performance-unnecessary-value-param performance-unnecessary-copy-initialization performance-for-range-copy performance-inefficient-vector-operation performance-noexcept-move-constructor modernize-pass-by-value modernize-use-emplace**|
+`-Wexit-time-destructors -Wglobal-constructors -Wpessimizing-move -Wrange-loop-construct -Wall performance-unnecessary-value-param performance-unnecessary-copy-initialization performance-for-range-copy performance-inefficient-vector-operation performance-noexcept-move-constructor modernize-pass-by-value modernize-use-emplace`|
 
 ## Implement_Standard_Library
 
@@ -76,7 +76,7 @@ TSAN(ThreadSantinizer)作者讲述TSAN实现原理，检测范围与代价。
 
 ## Shadow_Stack
 
-用 **-fstack-protector** 检查栈溢出，但有局限性。推荐自己开发的shadow stack技术
+用 `-fstack-protector` 检查栈溢出，但有局限性。推荐自己开发的shadow stack技术
 
 ## stdexecution_in_Asio_Codebases
 

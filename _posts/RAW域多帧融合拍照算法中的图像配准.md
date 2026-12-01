@@ -1,12 +1,3 @@
----
-title: 'RAW域多帧融合拍照算法中的图像配准'
-date: 2026-01-04
-permalink: /posts/2026/01/blog-post-4/
-tags:
-  - cool posts
-  - category1
-  - category2
----
 ## **背景介绍：**
 
 手机拍照一般采用RAW域多帧AI网络融合降噪&HDR算法（RAW域： MFNR Multi Frame Noise Reduction， MFHDR Multi Frame High Dynamic Range）

@@ -9,7 +9,7 @@ std::**start_lifetime_as**<T>(ptr) （C++23）提供了一种标准化的方式�
 去padding可通过：
 
 ```
-struct **__attribute__((packed))** PackedData {} // GCC/Clang
+struct __attribute__((packed)) PackedData {} // GCC/Clang
 ```
 
 ```

@@ -1,15 +1,3 @@
----
-title: 'CppCon2025 笔记'
-date: 2026-01-06
-author: 李正刚
-permalink: /posts/2026/01/blog-post-6/
-tags:
-  - C++
-  - C++26
-  - C++20
----
-
-
 ## Back_To_Basics_Code_Review
 
 微软Edge浏览器开发人员讲述利用clang-tidy 静态检查项 可以在编译期 方便识别 代码中不规范。

@@ -24,15 +24,54 @@ redirect_from:
 
 ## 项目经历
 
-- 2026 Vivo X300Ultra 面阵多光谱 软件系统SE
-- 2025 Huawei P70 两段式视频框架
-- 2025 AiRaw拍照算法EDOF模块结构化并发软件框架
-- 2024 Mate70 图库编辑框架
-- 2023 Mate50 可变光圈智能切换算法
-- 2022 P50&Mate50&P60 3A软件（AF\\AE\\AWB）
-- 2020 夜景拍照、流光快门、畸变校正后处理软件，拍照选帧、丢帧、出帧
-- 2019 P30 人像拍照、美肤拍照、AIColor拍照后处理软件
-- 2018~17 P30&Mate20 ToF/结构光 3D小物体建模算法，光学仿真算法工程师
+<ul class="timeline">
+  <li class="timeline__item">
+    <span class="timeline__dot"></span>
+    <span class="timeline__date">2026</span>
+    <div class="timeline__content"><p class="timeline__title">Vivo X300Ultra 面阵多光谱 软件系统SE</p></div>
+  </li>
+  <li class="timeline__item">
+    <span class="timeline__dot"></span>
+    <span class="timeline__date">2025</span>
+    <div class="timeline__content"><p class="timeline__title">Huawei P70 两段式视频框架</p></div>
+  </li>
+  <li class="timeline__item">
+    <span class="timeline__dot"></span>
+    <span class="timeline__date">2025</span>
+    <div class="timeline__content"><p class="timeline__title">AiRaw拍照算法EDOF模块结构化并发软件框架</p></div>
+  </li>
+  <li class="timeline__item">
+    <span class="timeline__dot"></span>
+    <span class="timeline__date">2024</span>
+    <div class="timeline__content"><p class="timeline__title">Mate70 图库编辑框架</p></div>
+  </li>
+  <li class="timeline__item">
+    <span class="timeline__dot"></span>
+    <span class="timeline__date">2023</span>
+    <div class="timeline__content"><p class="timeline__title">Mate50 可变光圈智能切换算法</p></div>
+  </li>
+  <li class="timeline__item">
+    <span class="timeline__dot"></span>
+    <span class="timeline__date">2022</span>
+    <div class="timeline__content"><p class="timeline__title">P50&Mate50&P60 3A软件（AF\AE\AWB）</p></div>
+  </li>
+  <li class="timeline__item">
+    <span class="timeline__dot"></span>
+    <span class="timeline__date">2020</span>
+    <div class="timeline__content"><p class="timeline__title">夜景拍照、流光快门、畸变校正后处理软件，拍照选帧、丢帧、出帧</p></div>
+  </li>
+  <li class="timeline__item">
+    <span class="timeline__dot"></span>
+    <span class="timeline__date">2019</span>
+    <div class="timeline__content"><p class="timeline__title">P30 人像拍照、美肤拍照、AIColor拍照后处理软件</p></div>
+  </li>
+  <li class="timeline__item">
+    <span class="timeline__dot"></span>
+    <span class="timeline__date">2018~17</span>
+    <div class="timeline__content"><p class="timeline__title">P30&Mate20 ToF/结构光 3D小物体建模算法，光学仿真算法工程师</p></div>
+  </li>
+</ul>
+
 
 ## 专业技能
 

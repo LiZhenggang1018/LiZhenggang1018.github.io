@@ -1,0 +1,64 @@
+/* ==========================================================================
+   Timeline (vertical line + dots) for CV 项目经历
+   ========================================================================== */
+.timeline {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+  padding-left: 30px;
+  list-style: none;
+}
+
+/* Vertical line */
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--global-border-color, #e0e0e0);
+}
+
+.timeline__item {
+  position: relative;
+  margin-bottom: 28px;
+}
+
+.timeline__item:last-child {
+  margin-bottom: 0;
+}
+
+/* Dot */
+.timeline__dot {
+  position: absolute;
+  left: -35px;
+  top: 5px;
+  width: 12px;
+  height: 12px;
+  background: var(--global-bg-color, #fff);
+  border: 2px solid var(--global-base-color, #2f7f93);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.timeline__date {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--global-base-color, #2f7f93);
+  margin-bottom: 6px;
+}
+
+.timeline__content h3,
+.timeline__content .timeline__title {
+  font-size: 1.1rem;
+  margin: 0 0 8px;
+  color: var(--global-text-color, #333);
+}
+
+.timeline__content p {
+  font-size: 0.95rem;
+  margin: 0;
+  color: var(--global-text-color-light, #7a8288);
+}

@@ -22,7 +22,7 @@
 
 .timeline__item {
   position: relative;
-  margin-bottom: 28px;
+  margin-bottom: 16px;
 }
 
 .timeline__item:last-child {
@@ -53,7 +53,7 @@
 .timeline__content h3,
 .timeline__content .timeline__title {
   font-size: 1em;
-  margin: 0 0 8px;
+  margin: 0;
   color: var(--global-text-color, #333);
 }
 

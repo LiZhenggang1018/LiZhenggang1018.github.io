@@ -14,13 +14,13 @@ redirect_from:
 
 ## 教育经历
 
-- 2012.09-2017.06 浙江大学 光电科学与工程学院（直博）
+- 2012.09-2017.06 浙江大学 光电科学与工程学院（博士）
 - 2008.09-2012.06 华中科技大学 光电信息科学与工程学院（本科）
 
 ## 工作经历
 
-- 2025 To 至今：Vivo手机-影像预研规划部-影像系统开发专家
-- 2017 To 2025：Huawei终端-Camera算法与性能部-高级研发工程师
+- 2025 To 至今：Vivo-影像预研规划部-影像系统开发专家
+- 2017 To 2025：Huawei-Camera算法与性能部-高级研发工程师
 
 ## 项目经历
 
@@ -28,7 +28,7 @@ redirect_from:
   <li class="timeline__item">
     <span class="timeline__dot"></span>
     <span class="timeline__date">2026</span>
-    <div class="timeline__content"><p class="timeline__title">Vivo X300Ultra 面阵多光谱 软件系统SE</p></div>
+    <div class="timeline__content"><p class="timeline__title">Vivo X300U 面阵多光谱 </p></div>
   </li>
   <li class="timeline__item">
     <span class="timeline__dot"></span>
@@ -68,7 +68,7 @@ redirect_from:
   <li class="timeline__item">
     <span class="timeline__dot"></span>
     <span class="timeline__date">2018~17</span>
-    <div class="timeline__content"><p class="timeline__title">P30&Mate20 ToF/结构光 3D小物体建模算法，光学仿真算法工程师</p></div>
+    <div class="timeline__content"><p class="timeline__title">P30&Mate20 ToF、结构光 3D小物体建模算法</p></div>
   </li>
 </ul>
 

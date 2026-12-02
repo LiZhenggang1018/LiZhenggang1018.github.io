@@ -61,7 +61,7 @@ C++20同时引入了一些重要的同步原语用于协调多个线程间的同
 部分三方库在上述标准库并发工具之上，基于**任务及依赖关系**描述进一步完善了并行框架，  
 Task-parallel Programming - 《[**Dynamic_Asynchronous_Tasking_with_Dependencies**](https://github.com/CppCon/CppCon2025/blob/main/Presentations/Dynamic_Asynchronous_Tasking_with_Dependencies.pptx)》 CppCon2025  
 
-![Task-parallel Programming](/images/src/C%2B%2B%E5%8D%8F%E7%A8%8B%26%E6%89%A7%E8%A1%8C%E5%99%A8%E4%BC%98%E5%8C%96%E7%9B%B8%E6%9C%BAHAL%E6%80%A7%E8%83%BD/Task-parallel%20Programming.png){: .align-center }
+<div align="center"><img src="/images/src/C%2B%2B%E5%8D%8F%E7%A8%8B%26%E6%89%A7%E8%A1%8C%E5%99%A8%E4%BC%98%E5%8C%96%E7%9B%B8%E6%9C%BAHAL%E6%80%A7%E8%83%BD/Task-parallel%20Programming.png" alt="Task-parallel Programming" style="max-width:100%;height:auto" /></div>
 如： [**Taskflow**](https://github.com/taskflow/taskflow)**：**
 
 三方库**Taskflow**基于任务的依赖关系，通过taskGraph/有向无环图 ([DAG](https://github.com/ChunelFeng/CGraph)，节点表示任务，有向边表示依赖关系) 来管理任务依赖（内置通过 precede()/succeed() 等方法建立**声明式依赖关系**），并内置高性能的**工作窃取（work-stealing）调度器**（线程池中的空闲线程去别的线程的列表尾部窃取任务来执行，便于动态负载均衡），对 C++ 标准库并发工具进行补充和高级抽象。（C++17, header-only, MIT license）
@@ -70,11 +70,11 @@ Taskflow核心流程
 
 菱形任务管线示例：先A，再并行B/C;最后D
 
-![菱形任务管线示例](/images/src/C%2B%2B%E5%8D%8F%E7%A8%8B%26%E6%89%A7%E8%A1%8C%E5%99%A8%E4%BC%98%E5%8C%96%E7%9B%B8%E6%9C%BAHAL%E6%80%A7%E8%83%BD/%E8%8F%B1%E5%BD%A2%E4%BB%BB%E5%8A%A1%E7%AE%A1%E7%BA%BF%E7%A4%BA%E4%BE%8B.png){: .align-center }
+<div align="center"><img src="/images/src/C%2B%2B%E5%8D%8F%E7%A8%8B%26%E6%89%A7%E8%A1%8C%E5%99%A8%E4%BC%98%E5%8C%96%E7%9B%B8%E6%9C%BAHAL%E6%80%A7%E8%83%BD/%E8%8F%B1%E5%BD%A2%E4%BB%BB%E5%8A%A1%E7%AE%A1%E7%BA%BF%E7%A4%BA%E4%BE%8B.png" alt="菱形任务管线示例" style="max-width:100%;height:auto" /></div>
 
 4种代码实现上述菱形任务示例：1. taskflow   2. OpenMP   3.TBB   4. Kokkos  
 
-![4中代码实现上述菱形任务示例：1. taskflow   2. OpenMP   3.TBB   4. Kokkos](/images/src/C%2B%2B%E5%8D%8F%E7%A8%8B%26%E6%89%A7%E8%A1%8C%E5%99%A8%E4%BC%98%E5%8C%96%E7%9B%B8%E6%9C%BAHAL%E6%80%A7%E8%83%BD/4%E4%B8%AD%E4%BB%A3%E7%A0%81%E5%AE%9E%E7%8E%B0%E4%B8%8A%E8%BF%B0%E8%8F%B1%E5%BD%A2%E4%BB%BB%E5%8A%A1%E7%A4%BA%E4%BE%8B%EF%BC%9A1.%20taskflow%20%20%202.%20OpenMP%20%20%203.TBB%20%20%204.%20Kokkos.png){: .align-center }
+<div align="center"><img src="/images/src/C%2B%2B%E5%8D%8F%E7%A8%8B%26%E6%89%A7%E8%A1%8C%E5%99%A8%E4%BC%98%E5%8C%96%E7%9B%B8%E6%9C%BAHAL%E6%80%A7%E8%83%BD/4%E4%B8%AD%E4%BB%A3%E7%A0%81%E5%AE%9E%E7%8E%B0%E4%B8%8A%E8%BF%B0%E8%8F%B1%E5%BD%A2%E4%BB%BB%E5%8A%A1%E7%A4%BA%E4%BE%8B%EF%BC%9A1.%20taskflow%20%20%202.%20OpenMP%20%20%203.TBB%20%20%204.%20Kokkos.png" alt="4中代码实现上述菱形任务示例：1. taskflow   2. OpenMP   3.TBB   4. Kokkos" style="max-width:100%;height:auto" /></div>
 注：1~3在已有的相机HAL代码（C++17及之前代码常用的）较常见，参考《C++ Concurrency in Action》
 
 ### 4. 协程：异步编程的革新 (C++20)
@@ -99,7 +99,7 @@ C++20引入的**无栈协程（stackless coroutine）**，它允许函数在传�
 
 简单理解为：内核调度的多任务是**线程**。而用户线程调度的多任务就是**协程。**  
 
-![协程](/images/src/C%2B%2B%E5%8D%8F%E7%A8%8B%26%E6%89%A7%E8%A1%8C%E5%99%A8%E4%BC%98%E5%8C%96%E7%9B%B8%E6%9C%BAHAL%E6%80%A7%E8%83%BD/%E5%8D%8F%E7%A8%8B.png){: .align-center }
+<div align="center"><img src="/images/src/C%2B%2B%E5%8D%8F%E7%A8%8B%26%E6%89%A7%E8%A1%8C%E5%99%A8%E4%BC%98%E5%8C%96%E7%9B%B8%E6%9C%BAHAL%E6%80%A7%E8%83%BD/%E5%8D%8F%E7%A8%8B.png" alt="协程" style="max-width:100%;height:auto" /></div>
 [协程函数的操作：](https://itnext.io/c-20-coroutines-complete-guide-7c3fc08db89d)
 
 - **调用Call：**
@@ -233,7 +233,7 @@ C++26引入（Nvidia支持主导的）的 **std::execution**（或称**Senders/R
 
 std::execution模块协作关系
 
-![stdexecution模块协作关系](/images/src/C%2B%2B%E5%8D%8F%E7%A8%8B%26%E6%89%A7%E8%A1%8C%E5%99%A8%E4%BC%98%E5%8C%96%E7%9B%B8%E6%9C%BAHAL%E6%80%A7%E8%83%BD/stdexecution%E6%A8%A1%E5%9D%97%E5%8D%8F%E4%BD%9C%E5%85%B3%E7%B3%BB.png){: .align-center }
+<div align="center"><img src="/images/src/C%2B%2B%E5%8D%8F%E7%A8%8B%26%E6%89%A7%E8%A1%8C%E5%99%A8%E4%BC%98%E5%8C%96%E7%9B%B8%E6%9C%BAHAL%E6%80%A7%E8%83%BD/stdexecution%E6%A8%A1%E5%9D%97%E5%8D%8F%E4%BD%9C%E5%85%B3%E7%B3%BB.png" alt="stdexecution模块协作关系" style="max-width:100%;height:auto" /></div>
 
 核心关键字：
 
@@ -249,11 +249,11 @@ std::execution模块协作关系
 
 《Cpp_Parallel_Programming_Models》
 
-![Cpp Parallel programming models](/images/src/C%2B%2B%E5%8D%8F%E7%A8%8B%26%E6%89%A7%E8%A1%8C%E5%99%A8%E4%BC%98%E5%8C%96%E7%9B%B8%E6%9C%BAHAL%E6%80%A7%E8%83%BD/Cpp%20Parallel%20programming%20models.png){: .align-center }
+<div align="center"><img src="/images/src/C%2B%2B%E5%8D%8F%E7%A8%8B%26%E6%89%A7%E8%A1%8C%E5%99%A8%E4%BC%98%E5%8C%96%E7%9B%B8%E6%9C%BAHAL%E6%80%A7%E8%83%BD/Cpp%20Parallel%20programming%20models.png" alt="Cpp Parallel programming models" style="max-width:100%;height:auto" /></div>
 
-![Cpp Parallel programming models summary](/images/src/C%2B%2B%E5%8D%8F%E7%A8%8B%26%E6%89%A7%E8%A1%8C%E5%99%A8%E4%BC%98%E5%8C%96%E7%9B%B8%E6%9C%BAHAL%E6%80%A7%E8%83%BD/Cpp%20Parallel%20programming%20models%20summary.png){: .align-center }
+<div align="center"><img src="/images/src/C%2B%2B%E5%8D%8F%E7%A8%8B%26%E6%89%A7%E8%A1%8C%E5%99%A8%E4%BC%98%E5%8C%96%E7%9B%B8%E6%9C%BAHAL%E6%80%A7%E8%83%BD/Cpp%20Parallel%20programming%20models%20summary.png" alt="Cpp Parallel programming models summary" style="max-width:100%;height:auto" /></div>
 
-![Cpp Parallel programming facilities](/images/src/C%2B%2B%E5%8D%8F%E7%A8%8B%26%E6%89%A7%E8%A1%8C%E5%99%A8%E4%BC%98%E5%8C%96%E7%9B%B8%E6%9C%BAHAL%E6%80%A7%E8%83%BD/Cpp%20Parallel%20programming%20facilities.png){: .align-center }
+<div align="center"><img src="/images/src/C%2B%2B%E5%8D%8F%E7%A8%8B%26%E6%89%A7%E8%A1%8C%E5%99%A8%E4%BC%98%E5%8C%96%E7%9B%B8%E6%9C%BAHAL%E6%80%A7%E8%83%BD/Cpp%20Parallel%20programming%20facilities.png" alt="Cpp Parallel programming facilities" style="max-width:100%;height:auto" /></div>
 
 ## stdexec代码示例
 
@@ -264,9 +264,9 @@ std::execution模块协作关系
 
 简例 结构化并发示意图
 
-![简例 结构化并发示意图](/images/src/C%2B%2B%E5%8D%8F%E7%A8%8B%26%E6%89%A7%E8%A1%8C%E5%99%A8%E4%BC%98%E5%8C%96%E7%9B%B8%E6%9C%BAHAL%E6%80%A7%E8%83%BD/%E7%AE%80%E4%BE%8B%20%E7%BB%93%E6%9E%84%E5%8C%96%E5%B9%B6%E5%8F%91%E7%A4%BA%E6%84%8F%E5%9B%BE.png){: .align-center }
+<div align="center"><img src="/images/src/C%2B%2B%E5%8D%8F%E7%A8%8B%26%E6%89%A7%E8%A1%8C%E5%99%A8%E4%BC%98%E5%8C%96%E7%9B%B8%E6%9C%BAHAL%E6%80%A7%E8%83%BD/%E7%AE%80%E4%BE%8B%20%E7%BB%93%E6%9E%84%E5%8C%96%E5%B9%B6%E5%8F%91%E7%A4%BA%E6%84%8F%E5%9B%BE.png" alt="简例 结构化并发示意图" style="max-width:100%;height:auto" /></div>
 
-![简例 代码的执行逻辑图](/images/src/C%2B%2B%E5%8D%8F%E7%A8%8B%26%E6%89%A7%E8%A1%8C%E5%99%A8%E4%BC%98%E5%8C%96%E7%9B%B8%E6%9C%BAHAL%E6%80%A7%E8%83%BD/%E7%AE%80%E4%BE%8B%20%E4%BB%A3%E7%A0%81%E7%9A%84%E6%89%A7%E8%A1%8C%E9%80%BB%E8%BE%91%E5%9B%BE.png){: .align-center }
+<div align="center"><img src="/images/src/C%2B%2B%E5%8D%8F%E7%A8%8B%26%E6%89%A7%E8%A1%8C%E5%99%A8%E4%BC%98%E5%8C%96%E7%9B%B8%E6%9C%BAHAL%E6%80%A7%E8%83%BD/%E7%AE%80%E4%BE%8B%20%E4%BB%A3%E7%A0%81%E7%9A%84%E6%89%A7%E8%A1%8C%E9%80%BB%E8%BE%91%E5%9B%BE.png" alt="简例 代码的执行逻辑图" style="max-width:100%;height:auto" /></div>
 
 粗版代码示例
 
@@ -295,7 +295,7 @@ exec::static_thread_pool可以理解为：一个在程序启动时创建固定�
 
 普通拍照算法多帧raw域图像配准-结构化并发示意图
 
-![普通拍照算法多帧raw域图像配准-结构化并发示意图](/images/src/C%2B%2B%E5%8D%8F%E7%A8%8B%26%E6%89%A7%E8%A1%8C%E5%99%A8%E4%BC%98%E5%8C%96%E7%9B%B8%E6%9C%BAHAL%E6%80%A7%E8%83%BD/%E6%99%AE%E9%80%9A%E6%8B%8D%E7%85%A7%E7%AE%97%E6%B3%95%E5%A4%9A%E5%B8%A7raw%E5%9F%9F%E5%9B%BE%E5%83%8F%E9%85%8D%E5%87%86-%E7%BB%93%E6%9E%84%E5%8C%96%E5%B9%B6%E5%8F%91%E7%A4%BA%E6%84%8F%E5%9B%BE.png){: .align-center }
+<div align="center"><img src="/images/src/C%2B%2B%E5%8D%8F%E7%A8%8B%26%E6%89%A7%E8%A1%8C%E5%99%A8%E4%BC%98%E5%8C%96%E7%9B%B8%E6%9C%BAHAL%E6%80%A7%E8%83%BD/%E6%99%AE%E9%80%9A%E6%8B%8D%E7%85%A7%E7%AE%97%E6%B3%95%E5%A4%9A%E5%B8%A7raw%E5%9F%9F%E5%9B%BE%E5%83%8F%E9%85%8D%E5%87%86-%E7%BB%93%E6%9E%84%E5%8C%96%E5%B9%B6%E5%8F%91%E7%A4%BA%E6%84%8F%E5%9B%BE.png" alt="普通拍照算法多帧raw域图像配准-结构化并发示意图" style="max-width:100%;height:auto" /></div>
 
 上文中，粗略理解（非精确, using namespace stdexec;）为：
 
@@ -323,7 +323,7 @@ EDOF场景下，出79个N帧（不涉及变曝光帧，出帧过程中不断推�
 
 EDOF拍照算法多帧raw域图像配准-结构化并发示意图
 
-![EDOF拍照算法多帧raw域图像配准-结构化并发示意图](/images/src/C%2B%2B%E5%8D%8F%E7%A8%8B%26%E6%89%A7%E8%A1%8C%E5%99%A8%E4%BC%98%E5%8C%96%E7%9B%B8%E6%9C%BAHAL%E6%80%A7%E8%83%BD/EDOF%E6%8B%8D%E7%85%A7%E7%AE%97%E6%B3%95%E5%A4%9A%E5%B8%A7raw%E5%9F%9F%E5%9B%BE%E5%83%8F%E9%85%8D%E5%87%86-%E7%BB%93%E6%9E%84%E5%8C%96%E5%B9%B6%E5%8F%91%E7%A4%BA%E6%84%8F%E5%9B%BE.png){: .align-center }
+<div align="center"><img src="/images/src/C%2B%2B%E5%8D%8F%E7%A8%8B%26%E6%89%A7%E8%A1%8C%E5%99%A8%E4%BC%98%E5%8C%96%E7%9B%B8%E6%9C%BAHAL%E6%80%A7%E8%83%BD/EDOF%E6%8B%8D%E7%85%A7%E7%AE%97%E6%B3%95%E5%A4%9A%E5%B8%A7raw%E5%9F%9F%E5%9B%BE%E5%83%8F%E9%85%8D%E5%87%86-%E7%BB%93%E6%9E%84%E5%8C%96%E5%B9%B6%E5%8F%91%E7%A4%BA%E6%84%8F%E5%9B%BE.png" alt="EDOF拍照算法多帧raw域图像配准-结构化并发示意图" style="max-width:100%;height:auto" /></div>
 
 ### 3.    注意事项（TBD）
 

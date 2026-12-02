@@ -32,3 +32,7 @@ redirect_from:
 
 - [Software-Engineering-at-Google 笔记](https://github.com/LiZhenggang1018/LiZhenggang1018.github.io/blob/master/_posts/Software-Engineering-at-Google%20笔记.md)
 - [BeyondTheContent 公众号 笔记](https://github.com/LiZhenggang1018/LiZhenggang1018.github.io/blob/master/_posts/BeyondTheContent%20公众号%20笔记.md)
+
+## 【书单】
+
+- [书单](https://github.com/LiZhenggang1018/LiZhenggang1018.github.io/blob/master/_posts/%E4%B9%A6%E5%8D%95.md)

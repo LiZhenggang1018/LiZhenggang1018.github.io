@@ -31,8 +31,6 @@
 
 视觉领域的基础算法，只要涉及多输入问题，就有配准。
 
-<div align="center"><img src="/images/src/RAW%E5%9F%9F%E5%A4%9A%E5%B8%A7%E8%9E%8D%E5%90%88%E6%8B%8D%E7%85%A7%E7%AE%97%E6%B3%95%E4%B8%AD%E7%9A%84%E5%9B%BE%E5%83%8F%E9%85%8D%E5%87%86/%E9%85%8D%E5%87%86%E5%AE%9A%E4%B9%89.png" alt="配准定义" style="max-width:100%;height:auto" /></div>
-
 相机领域中的配准：
 
 1. 为图像融合算法（多帧降噪MFNR、多帧HDR、多摄大小FOV融合）提供辅助帧往参考帧上对齐的功能，使融合算法能更多利用参考帧图像内容，实现全局/局部清晰度、对比度效果提升。
@@ -41,8 +39,6 @@
 4. 基于RGB（or RGBD Depth）相机的3D建模、SLAM中tracking模块、基于视差&三角测量法的双目深度估计等。
 
 ## 正常拍照下的多帧配准
-
-<div align="center"><img src="/images/src/RAW%E5%9F%9F%E5%A4%9A%E5%B8%A7%E8%9E%8D%E5%90%88%E6%8B%8D%E7%85%A7%E7%AE%97%E6%B3%95%E4%B8%AD%E7%9A%84%E5%9B%BE%E5%83%8F%E9%85%8D%E5%87%86/%E6%AD%A3%E5%B8%B8%E6%8B%8D%E7%85%A7%E4%B8%8B%E7%9A%84%E5%A4%9A%E5%B8%A7%E9%85%8D%E5%87%86.png" alt="正常拍照下的多帧配准" style="max-width:100%;height:auto" /></div>
 
 (S: short expo, N: normal expo, L: long expo, E/ES: Extreme short expo, 指代不同曝光序列的zsl出帧)
 
@@ -69,26 +65,16 @@
 	- 《计算机视觉:算法与应用》第一版 chapter6
 	- 《视觉SLAM14讲》chapter7。  
 		考虑采用Shi-Tomasi 角点检测算法（[《good features to track》](https://ieeexplore.ieee.org/document/323794) 以及 [cv2.goodFeaturesToTrack()](https://opencv24-python-tutorials.readthedocs.io/en/latest/py_tutorials/py_feature2d/py_shi_tomasi/py_shi_tomasi.html)），Shi-Tomasi 在Harris 角点检测算法（满足平移、旋转不变性，注意：不满足尺寸/缩放不变性）的基础上进行了优化，改进了角点响应函数（RHarris=det(M)−k⋅(trace(M))2  修改为 RShi-Tomasi=min(λ1,λ2)），以结构张量/自相关矩阵的最小特征值作为响应函数，实现了更鲁棒、参数更直观的角点检测。
-
-<div align="center"><img src="/images/src/RAW%E5%9F%9F%E5%A4%9A%E5%B8%A7%E8%9E%8D%E5%90%88%E6%8B%8D%E7%85%A7%E7%AE%97%E6%B3%95%E4%B8%AD%E7%9A%84%E5%9B%BE%E5%83%8F%E9%85%8D%E5%87%86/Shi-Tomasi%201.png" alt="Shi-Tomasi 1" style="max-width:100%;height:auto" /></div>
-
-<div align="center"><img src="/images/src/RAW%E5%9F%9F%E5%A4%9A%E5%B8%A7%E8%9E%8D%E5%90%88%E6%8B%8D%E7%85%A7%E7%AE%97%E6%B3%95%E4%B8%AD%E7%9A%84%E5%9B%BE%E5%83%8F%E9%85%8D%E5%87%86/Shi-Tomasi%202.png" alt="Shi-Tomasi 2" style="max-width:100%;height:auto" /></div>
 	- 图像分块检测：将参考帧分成大小相同的M*M个块（M典型值16），在每个块里检测最多3个角点，保证每个角点之间横向和纵向距离最小为11（NMS/Non Maximum Suppression筛选出稳健且分布均匀的角点）。
 	- tomasi角点 转换成 KeyPoint（octave == 0 ；size == 1.0； 在原图；无尺寸不变性）。
 	- 通过灰度质心法计算质心方向，为角点添加角度/方向信息（旋转不变性）。
 	- 按主方向反向旋转；双线性插值得到亚像素坐标点灰度值；比较256点对得到二进制描述符；最终得到RotatedBRIEF描述符。
-
-<div align="center"><img src="/images/src/RAW%E5%9F%9F%E5%A4%9A%E5%B8%A7%E8%9E%8D%E5%90%88%E6%8B%8D%E7%85%A7%E7%AE%97%E6%B3%95%E4%B8%AD%E7%9A%84%E5%9B%BE%E5%83%8F%E9%85%8D%E5%87%86/tomasi%E8%A7%92%E7%82%B9%E7%94%9F%E6%88%90rBRIEF%E6%8F%8F%E8%BF%B0%E7%AC%A6.png" alt="tomasi角点生成rBRIEF描述符" style="max-width:100%;height:auto" /></div>
 	- 从配置中读配准阈值参数，不同iso下配准结果是否有效的校验阈值是不一样的（iso低，画面亮，对配准点的匹配要求就高，反之则要求低）
 	- 根据不同帧类型，校验一些参数如lv iso等，校验帧是否有效，无效的帧需要丢掉（比如待配准的Normal帧，如果相对于参考帧Normal帧 LV iso变化较大，也不参与配准），拦截一些不需要配准的异常情况
 	- [harris角点计算流程+代码+在线演示demo](https://www.ipol.im/pub/art/2018/229/)
 
-<div align="center"><img src="/images/src/RAW%E5%9F%9F%E5%A4%9A%E5%B8%A7%E8%9E%8D%E5%90%88%E6%8B%8D%E7%85%A7%E7%AE%97%E6%B3%95%E4%B8%AD%E7%9A%84%E5%9B%BE%E5%83%8F%E9%85%8D%E5%87%86/harris.png" alt="harris" style="max-width:100%;height:auto" /></div>
-
  1. 特征匹配
 	1. 特征匹配：对2张图的RotatedBRIEF描述符，计算特征符汉明距离，通过 KNN+RatioTest匹配 寻找最佳匹配点。
-
-<div align="center"><img src="/images/src/RAW%E5%9F%9F%E5%A4%9A%E5%B8%A7%E8%9E%8D%E5%90%88%E6%8B%8D%E7%85%A7%E7%AE%97%E6%B3%95%E4%B8%AD%E7%9A%84%E5%9B%BE%E5%83%8F%E9%85%8D%E5%87%86/LK-%E5%85%89%E6%B5%81%E6%B3%95.png" alt="LK-光流法" style="max-width:100%;height:auto" /></div>
 	2. Ransac剔除异常点对、保留内点集：采用Ransac的方式迭代剔除异常的特征点对（最小二乘法对外点敏感而RANSAC无此问题），每次迭代随机不重复选取四对不共线的特征点对计算单应性矩阵，利用其对特征点进行warp并计算warp后特征点对的欧氏距离，小于阈值的认为是高置信度的内点，取内点数最大的情况进行后续迭代操作。RANSAC目的是找到最优的参数矩阵使得满足该矩阵的数据点个数最多，通常令h8==1来归一化矩阵。由于单应性矩阵有8个未知参数，至少需要8个线性方程求解，对应到点位置信息上，一组点对可以列出两个方程，则至少包含4组匹配点对（且任意3点不共线）。
 	3. H矩阵求解：利用全部内点算出最终的单应性矩阵（H矩阵）
  2. 校验配准结果：校验H矩阵的元素值，如平移、旋转、缩放等参数，是否在阈值范围中。如平移<N pixel,如超过则认为图像偏移量较大丢掉配准帧，如果配准的特征点对总数<10认为配准失败。   
@@ -116,30 +102,20 @@
 
 简而言之，变曝光的额外的配准逻辑是：直接将短帧与N帧做配准很容易失败，因此：待配准的短帧与短帧参考帧做配准更好；选择短帧参考帧时，如果有StagHDR的S帧就直接用S帧作为短参考帧（因为Stagger的N帧与S帧天然对齐），否则就用最早的（离Normal参考帧时间最近的）E帧作为短参考帧。
 
-<div align="center"><img src="/images/src/RAW%E5%9F%9F%E5%A4%9A%E5%B8%A7%E8%9E%8D%E5%90%88%E6%8B%8D%E7%85%A7%E7%AE%97%E6%B3%95%E4%B8%AD%E7%9A%84%E5%9B%BE%E5%83%8F%E9%85%8D%E5%87%86/%E5%8F%98%E6%9B%9D%E5%85%89%E5%87%BA%E5%B8%A7%E7%9A%84%E9%85%8D%E5%87%86.png" alt="变曝光出帧的配准" style="max-width:100%;height:auto" /></div>
-
 手机一般同时也存在硬件配准模块，由离线ISP接口提供，与软件配准的主要区别是：
 
 1. 硬件配准会将图像做更小尺寸的下采样，使用特征检测是简化版的SIFT，而且一些耗时软件运算做了硬化，但效果在某些场景实测下来（可能）没有软件配准好。
-
-<div align="center"><img src="/images/src/RAW%E5%9F%9F%E5%A4%9A%E5%B8%A7%E8%9E%8D%E5%90%88%E6%8B%8D%E7%85%A7%E7%AE%97%E6%B3%95%E4%B8%AD%E7%9A%84%E5%9B%BE%E5%83%8F%E9%85%8D%E5%87%86/SIFT.png" alt="SIFT" style="max-width:100%;height:auto" /></div>
 2. 对于极暗场景，LV小于一定阈值，使用软件配准，效果（可能）更好。
 
 一些配准容易出问题的场景：
 
 1. 前后景（不共面的特征点）无法同时配准：从算法原理上，求解**单应矩阵H**的理论前提比求解**本质矩阵E**或**基础矩阵F**的要求更严格，单应矩阵除了**对极几何约束**外还要求所有**3D特征点共面**，而本质矩阵或基础矩阵无此要求。单应矩阵H的物理公式由**相机内参K**、**相机外参(R t)**、**特征点所在平面法向量（n）**这3块构成（如下，参考视觉SLAM十四讲 chapter7.3.3 ），故不同平面上的特征点无法用同一套H矩阵配准）这里一般优先保证前景所在平面。
 
-<div align="center"><img src="/images/src/RAW%E5%9F%9F%E5%A4%9A%E5%B8%A7%E8%9E%8D%E5%90%88%E6%8B%8D%E7%85%A7%E7%AE%97%E6%B3%95%E4%B8%AD%E7%9A%84%E5%9B%BE%E5%83%8F%E9%85%8D%E5%87%86/%E5%8D%95%E5%BA%94%E7%9F%A9%E9%98%B5H%E7%9A%84%E7%89%A9%E7%90%86%E5%85%AC%E5%BC%8F.png" alt="单应矩阵H的物理公式" style="max-width:100%;height:auto" /></div>
-
-<div align="center"><img src="/images/src/RAW%E5%9F%9F%E5%A4%9A%E5%B8%A7%E8%9E%8D%E5%90%88%E6%8B%8D%E7%85%A7%E7%AE%97%E6%B3%95%E4%B8%AD%E7%9A%84%E5%9B%BE%E5%83%8F%E9%85%8D%E5%87%86/%E5%8D%95%E5%BA%94%E7%9F%A9%E9%98%B5H%E7%9A%84%E7%89%A9%E7%90%86%E5%85%AC%E5%BC%8F%202.png" alt="单应矩阵H的物理公式 2" style="max-width:100%;height:auto" /></div>
-
 
 1. 过曝（常见于L帧）帧背景特征点少，
 2. 特征纹理少的场景，如夕阳 月亮等。
 3. 存在运动目标时（尤其是不同曝光帧间存在运动）配准失败。
 4. 高iso场景(9600<iso<=12800) 在极暗场景下，通常会调高iso来提高感光度，但同时也会对噪声更敏感，入图质量很差，对(尤其是ORB-KLT的全局）配准不友好。
-
-<div align="center"><img src="/images/src/RAW%E5%9F%9F%E5%A4%9A%E5%B8%A7%E8%9E%8D%E5%90%88%E6%8B%8D%E7%85%A7%E7%AE%97%E6%B3%95%E4%B8%AD%E7%9A%84%E5%9B%BE%E5%83%8F%E9%85%8D%E5%87%86/%E6%A0%87%E5%87%86ORB.png" alt="标准ORB" style="max-width:100%;height:auto" /></div>
 
 ### EDOF配准逻辑：
 
@@ -148,8 +124,6 @@
 
 EDOF场景下，出7\~9个N帧（不涉及变曝光帧，出帧过程中不断推对焦马达往前景和后景对焦），其中所有帧的对焦马达vcmCode/对焦距离均不相同（一般是0（数字表示出帧帧号）对应当前(预览界面对焦位置帧)，1、2帧对应前景，3\~6或者3\~8对应后景），其配准逻辑为：
 
-<div align="center"><img src="/images/src/RAW%E5%9F%9F%E5%A4%9A%E5%B8%A7%E8%9E%8D%E5%90%88%E6%8B%8D%E7%85%A7%E7%AE%97%E6%B3%95%E4%B8%AD%E7%9A%84%E5%9B%BE%E5%83%8F%E9%85%8D%E5%87%86/EDOF%E6%8B%8D%E7%85%A7%E9%85%8D%E5%87%86.png" alt="EDOF拍照配准" style="max-width:100%;height:auto" /></div>
-
 1. 第N帧做配准时，选取的参考帧是在[0, N-1]帧中选取abs(cur_vcmCode – ref_vcmCode)最小的帧作为参考帧（即取vmcCode最接近、对焦面最相近的历史帧作为参考帧）；
 2. 由于参考帧在变化，计算完H矩阵（表征的是待配准帧相对于不断变化的参考帧的位姿变化）后需要做传导计算，将H矩阵归一到相对于同一帧（一般是第0帧）
 3. 如果第N帧配准失败，由于H矩阵的传导特性，则后续[N, MAX]帧的H矩阵也认为无效，只送[0, N-1]帧到后续的warp与多帧融合，[N, MAX]帧drop不再往后送。
@@ -157,8 +131,6 @@ EDOF场景下，出7\~9个N帧（不涉及变曝光帧，出帧过程中不断�
 ### HDR配准融合
 
 利用正常曝光、长曝光、短曝光三张图片进行图像配准、鬼影消除、图像融合后得到高动态图片。
-
-<div align="center"><img src="/images/src/RAW%E5%9F%9F%E5%A4%9A%E5%B8%A7%E8%9E%8D%E5%90%88%E6%8B%8D%E7%85%A7%E7%AE%97%E6%B3%95%E4%B8%AD%E7%9A%84%E5%9B%BE%E5%83%8F%E9%85%8D%E5%87%86/HDR%E6%8B%8D%E7%85%A7%E9%85%8D%E5%87%86.png" alt="HDR拍照配准" style="max-width:100%;height:auto" /></div>
 
 对于同一场景不同时间拍的两张相同曝光时间的图像，场景中的运动物体是通过分析两张图像亮度差异进行检测的：静止的场景差异小，运动的场景差异大。主要分以下步骤进行：
 

@@ -62,6 +62,7 @@ C++20同时引入了一些重要的同步原语用于协调多个线程间的同
 Task-parallel Programming - 《[**Dynamic_Asynchronous_Tasking_with_Dependencies**](https://github.com/CppCon/CppCon2025/blob/main/Presentations/Dynamic_Asynchronous_Tasking_with_Dependencies.pptx)》 CppCon2025  
 
 <div align="center"><img src="/images/src/C%2B%2B%E5%8D%8F%E7%A8%8B%26%E6%89%A7%E8%A1%8C%E5%99%A8%E4%BC%98%E5%8C%96%E7%9B%B8%E6%9C%BAHAL%E6%80%A7%E8%83%BD/Task-parallel%20Programming.png" alt="Task-parallel Programming" style="max-width:100%;height:auto" /></div>
+
 如： [**Taskflow**](https://github.com/taskflow/taskflow)**：**
 
 三方库**Taskflow**基于任务的依赖关系，通过taskGraph/有向无环图 ([DAG](https://github.com/ChunelFeng/CGraph)，节点表示任务，有向边表示依赖关系) 来管理任务依赖（内置通过 precede()/succeed() 等方法建立**声明式依赖关系**），并内置高性能的**工作窃取（work-stealing）调度器**（线程池中的空闲线程去别的线程的列表尾部窃取任务来执行，便于动态负载均衡），对 C++ 标准库并发工具进行补充和高级抽象。（C++17, header-only, MIT license）
@@ -75,6 +76,7 @@ Taskflow核心流程
 4种代码实现上述菱形任务示例：1. taskflow   2. OpenMP   3.TBB   4. Kokkos  
 
 <div align="center"><img src="/images/src/C%2B%2B%E5%8D%8F%E7%A8%8B%26%E6%89%A7%E8%A1%8C%E5%99%A8%E4%BC%98%E5%8C%96%E7%9B%B8%E6%9C%BAHAL%E6%80%A7%E8%83%BD/4%E4%B8%AD%E4%BB%A3%E7%A0%81%E5%AE%9E%E7%8E%B0%E4%B8%8A%E8%BF%B0%E8%8F%B1%E5%BD%A2%E4%BB%BB%E5%8A%A1%E7%A4%BA%E4%BE%8B%EF%BC%9A1.%20taskflow%20%20%202.%20OpenMP%20%20%203.TBB%20%20%204.%20Kokkos.png" alt="4中代码实现上述菱形任务示例：1. taskflow   2. OpenMP   3.TBB   4. Kokkos" style="max-width:100%;height:auto" /></div>
+
 注：1~3在已有的相机HAL代码（C++17及之前代码常用的）较常见，参考《C++ Concurrency in Action》
 
 ### 4. 协程：异步编程的革新 (C++20)
@@ -100,6 +102,7 @@ C++20引入的**无栈协程（stackless coroutine）**，它允许函数在传�
 简单理解为：内核调度的多任务是**线程**。而用户线程调度的多任务就是**协程。**  
 
 <div align="center"><img src="/images/src/C%2B%2B%E5%8D%8F%E7%A8%8B%26%E6%89%A7%E8%A1%8C%E5%99%A8%E4%BC%98%E5%8C%96%E7%9B%B8%E6%9C%BAHAL%E6%80%A7%E8%83%BD/%E5%8D%8F%E7%A8%8B.png" alt="协程" style="max-width:100%;height:auto" /></div>
+
 [协程函数的操作：](https://itnext.io/c-20-coroutines-complete-guide-7c3fc08db89d)
 
 - **调用Call：**

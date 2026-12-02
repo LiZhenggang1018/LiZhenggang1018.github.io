@@ -27,5 +27,7 @@ Hi，我是李正刚，欢迎来到我的个人主页~
 
 ## 快速链接
 
-- [CV](/cv/)
+- [简历](/cv/)
 - [博客文章](/year-archive/)
+- [GitHub](https://github.com/LiZhenggang1018)
+- [知乎](https://www.zhihu.com/people/lizg-41)

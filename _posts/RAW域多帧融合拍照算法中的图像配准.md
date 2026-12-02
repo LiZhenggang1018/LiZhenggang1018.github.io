@@ -27,7 +27,8 @@
 
 ## 配准定义：
 
-配准定义 图
+<div align="center"><img src="/images/src/RAW%E5%9F%9F%E5%A4%9A%E5%B8%A7%E8%9E%8D%E5%90%88%E6%8B%8D%E7%85%A7%E7%AE%97%E6%B3%95%E4%B8%AD%E7%9A%84%E5%9B%BE%E5%83%8F%E9%85%8D%E5%87%86/%E9%85%8D%E5%87%86%E5%AE%9A%E4%B9%89.png" alt="配准定义" style="max-width:100%;height:auto" /></div>
+
 通俗定义：给定两幅图像I1, I2，图像配准算法的目标是找到一种变换T: Ω1 -> Ω2, 使得变换某一图后两幅图像的相似程度达到最大。
 
 视觉领域的基础算法，只要涉及多输入问题，就有配准。
@@ -55,7 +56,9 @@
 3. NormalDR 高iso暗+极暗场景 NNNNNL
 
 先对参考帧与待配准帧做如下预处理：
-正常拍照下的多帧配准 图
+
+<div align="center"><img src="/images/src/RAW%E5%9F%9F%E5%A4%9A%E5%B8%A7%E8%9E%8D%E5%90%88%E6%8B%8D%E7%85%A7%E7%AE%97%E6%B3%95%E4%B8%AD%E7%9A%84%E5%9B%BE%E5%83%8F%E9%85%8D%E5%87%86/%E6%AD%A3%E5%B8%B8%E6%8B%8D%E7%85%A7%E4%B8%8B%E7%9A%84%E5%A4%9A%E5%B8%A7%E9%85%8D%E5%87%86.png" alt="正常拍照下的多帧配准" style="max-width:100%;height:auto" /></div>
+
 1. Unpack：收集所有帧，做unpack：压缩raw（各类芯片厂商自定义的、用于节省内存空间的一类内部高效传输的压缩RAW格式）转非压缩raw
 2. Substract Green pixel：待配准帧和参考帧分别对raw图抽取2个G通道取均值（由于一般配准只需要灰度图，所以这里简化为针对raw图根据不同BayerPattern（RGGB RYYB GRBR BGGR GBRG…）仅抽取对应G/Y像素，类似传统配准流程的灰度化）。
 3. Downscale：下采样到1/4尺寸（1/2w*1/2h）。
@@ -74,9 +77,13 @@
 	- 从配置中读配准阈值参数，不同iso下配准结果是否有效的校验阈值是不一样的（iso低，画面亮，对配准点的匹配要求就高，反之则要求低）
 	- 根据不同帧类型，校验一些参数如lv iso等，校验帧是否有效，无效的帧需要丢掉（比如待配准的Normal帧，如果相对于参考帧Normal帧 LV iso变化较大，也不参与配准），拦截一些不需要配准的异常情况
 	- [harris角点计算流程+代码+在线演示demo](https://www.ipol.im/pub/art/2018/229/)
-Shi-Tomasi 1 图
-Shi-Tomasi 2 图
-harris 图
+
+<div align="center"><img src="/images/src/RAW%E5%9F%9F%E5%A4%9A%E5%B8%A7%E8%9E%8D%E5%90%88%E6%8B%8D%E7%85%A7%E7%AE%97%E6%B3%95%E4%B8%AD%E7%9A%84%E5%9B%BE%E5%83%8F%E9%85%8D%E5%87%86/Shi-Tomasi%201.png" alt="Shi-Tomasi 1" style="max-width:100%;height:auto" /></div>
+
+<div align="center"><img src="/images/src/RAW%E5%9F%9F%E5%A4%9A%E5%B8%A7%E8%9E%8D%E5%90%88%E6%8B%8D%E7%85%A7%E7%AE%97%E6%B3%95%E4%B8%AD%E7%9A%84%E5%9B%BE%E5%83%8F%E9%85%8D%E5%87%86/Shi-Tomasi%202.png" alt="Shi-Tomasi 2" style="max-width:100%;height:auto" /></div>
+
+<div align="center"><img src="/images/src/RAW%E5%9F%9F%E5%A4%9A%E5%B8%A7%E8%9E%8D%E5%90%88%E6%8B%8D%E7%85%A7%E7%AE%97%E6%B3%95%E4%B8%AD%E7%9A%84%E5%9B%BE%E5%83%8F%E9%85%8D%E5%87%86/harris.png" alt="harris" style="max-width:100%;height:auto" /></div>
+
  8. 特征匹配
 	1. 特征匹配：对2张图的RotatedBRIEF描述符，计算特征符汉明距离，通过 KNN+RatioTest匹配 寻找最佳匹配点。
 	2. Ransac剔除异常点对、保留内点集：采用Ransac的方式迭代剔除异常的特征点对（最小二乘法对外点敏感而RANSAC无此问题），每次迭代随机不重复选取四对不共线的特征点对计算单应性矩阵，利用其对特征点进行warp并计算warp后特征点对的欧氏距离，小于阈值的认为是高置信度的内点，取内点数最大的情况进行后续迭代操作。RANSAC目的是找到最优的参数矩阵使得满足该矩阵的数据点个数最多，通常令h8==1来归一化矩阵。由于单应性矩阵有8个未知参数，至少需要8个线性方程求解，对应到点位置信息上，一组点对可以列出两个方程，则至少包含4组匹配点对（且任意3点不共线）。
@@ -97,7 +104,9 @@ harris 图
  11. 融合：最终将配准后的多帧送网络进行（特定融合权重策略的）融合。
 
  在一些变曝光出帧场景下，配准逻辑还需要考虑如下：
-变曝光出帧的配准 图
+
+<div align="center"><img src="/images/src/RAW%E5%9F%9F%E5%A4%9A%E5%B8%A7%E8%9E%8D%E5%90%88%E6%8B%8D%E7%85%A7%E7%AE%97%E6%B3%95%E4%B8%AD%E7%9A%84%E5%9B%BE%E5%83%8F%E9%85%8D%E5%87%86/%E5%8F%98%E6%9B%9D%E5%85%89%E5%87%BA%E5%B8%A7%E7%9A%84%E9%85%8D%E5%87%86.png" alt="变曝光出帧的配准" style="max-width:100%;height:auto" /></div>
+
 在StaggerHDR场景下，（Stagger出的）N帧后面紧跟（Stagger出的）的S帧，Stagger sensor器件在硬件上保证了N帧与S帧的间隔极短（sensor几乎是同时曝光出NS帧），故认为S与N已经是图像对齐，无需做软件配准，S的H矩阵直接赋值单位阵。
 
 1. 存在S帧时，后续所有E都以S帧为参考帧配准（原因：E(Extreme Short，极短曝光)与S的亮度差异< ES与N的差异，亮度差异小的两帧更易配准成功，且S帧相对于N帧曝光时间短，运动模糊更少，更适合作为配准参考帧）
@@ -113,8 +122,11 @@ harris 图
 2. 对于极暗场景，LV小于一定阈值，使用软件配准，效果（可能）更好。
 
 一些配准容易出问题的场景：
-单应矩阵H的物理公式 图
-单应矩阵H的物理公式 2 图
+
+<div align="center"><img src="/images/src/RAW%E5%9F%9F%E5%A4%9A%E5%B8%A7%E8%9E%8D%E5%90%88%E6%8B%8D%E7%85%A7%E7%AE%97%E6%B3%95%E4%B8%AD%E7%9A%84%E5%9B%BE%E5%83%8F%E9%85%8D%E5%87%86/%E5%8D%95%E5%BA%94%E7%9F%A9%E9%98%B5H%E7%9A%84%E7%89%A9%E7%90%86%E5%85%AC%E5%BC%8F.png" alt="单应矩阵H的物理公式" style="max-width:100%;height:auto" /></div>
+
+<div align="center"><img src="/images/src/RAW%E5%9F%9F%E5%A4%9A%E5%B8%A7%E8%9E%8D%E5%90%88%E6%8B%8D%E7%85%A7%E7%AE%97%E6%B3%95%E4%B8%AD%E7%9A%84%E5%9B%BE%E5%83%8F%E9%85%8D%E5%87%86/%E5%8D%95%E5%BA%94%E7%9F%A9%E9%98%B5H%E7%9A%84%E7%89%A9%E7%90%86%E5%85%AC%E5%BC%8F%202.png" alt="单应矩阵H的物理公式 2" style="max-width:100%;height:auto" /></div>
+
 1. 前后景（不共面的特征点）无法同时配准：从算法原理上，求解**单应矩阵H**的理论前提比求解**本质矩阵E**或**基础矩阵F**的要求更严格，单应矩阵除了**对极几何约束**外还要求所有**3D特征点共面**，而本质矩阵或基础矩阵无此要求。单应矩阵H的物理公式由**相机内参K**、**相机外参(R t)**、**特征点所在平面法向量（n）**这3块构成（如下，参考视觉SLAM十四讲 chapter7.3.3 ），故不同平面上的特征点无法用同一套H矩阵配准）这里一般优先保证前景所在平面。
 
 
@@ -124,7 +136,9 @@ harris 图
 5. 高iso场景(9600<iso<=12800) 在极暗场景下，通常会调高iso来提高感光度，但同时也会对噪声更敏感，入图质量很差，对(尤其是ORB-KLT的全局）配准不友好。
 
 ### EDOF配准逻辑：
-EDOF拍照配准 图
+
+<div align="center"><img src="/images/src/RAW%E5%9F%9F%E5%A4%9A%E5%B8%A7%E8%9E%8D%E5%90%88%E6%8B%8D%E7%85%A7%E7%AE%97%E6%B3%95%E4%B8%AD%E7%9A%84%E5%9B%BE%E5%83%8F%E9%85%8D%E5%87%86/EDOF%E6%8B%8D%E7%85%A7%E9%85%8D%E5%87%86.png" alt="EDOF拍照配准" style="max-width:100%;height:auto" /></div>
+
 长焦微距拍照模式，由于长焦微距镜头的景深较浅导致前后景不清晰，使用EDOF/多帧融合景深拓展算法，来融合不同对焦距离/景深的N帧，进而保证成片前后景清晰，但EDOF的出帧策略及配准逻辑与一般普通拍照略有不同。如下所示：
 
 
@@ -135,7 +149,9 @@ EDOF场景下，出7\~9个N帧（不涉及变曝光帧，出帧过程中不断�
 3. 如果第N帧配准失败，由于H矩阵的传导特性，则后续[N, MAX]帧的H矩阵也认为无效，只送[0, N-1]帧到后续的warp与多帧融合，[N, MAX]帧drop不再往后送。
 
 ### HDR配准融合
-HDR拍照配准 图
+
+<div align="center"><img src="/images/src/RAW%E5%9F%9F%E5%A4%9A%E5%B8%A7%E8%9E%8D%E5%90%88%E6%8B%8D%E7%85%A7%E7%AE%97%E6%B3%95%E4%B8%AD%E7%9A%84%E5%9B%BE%E5%83%8F%E9%85%8D%E5%87%86/HDR%E6%8B%8D%E7%85%A7%E9%85%8D%E5%87%86.png" alt="HDR拍照配准" style="max-width:100%;height:auto" /></div>
+
 利用正常曝光、长曝光、短曝光三张图片进行图像配准、鬼影消除、图像融合后得到高动态图片。
 
 对于同一场景不同时间拍的两张相同曝光时间的图像，场景中的运动物体是通过分析两张图像亮度差异进行检测的：静止的场景差异小，运动的场景差异大。主要分以下步骤进行：
@@ -164,10 +180,17 @@ HDR拍照配准 图
 
 # OpenCV源码
 1. 由**tomasi**角点生成**rBRIEF**描述符（非标准ORB）的配准流程
-	tomasi角点生成rBRIEF描述符 图
+
+<div align="center"><img src="/images/src/RAW%E5%9F%9F%E5%A4%9A%E5%B8%A7%E8%9E%8D%E5%90%88%E6%8B%8D%E7%85%A7%E7%AE%97%E6%B3%95%E4%B8%AD%E7%9A%84%E5%9B%BE%E5%83%8F%E9%85%8D%E5%87%86/tomasi%E8%A7%92%E7%82%B9%E7%94%9F%E6%88%90rBRIEF%E6%8F%8F%E8%BF%B0%E7%AC%A6.png" alt="tomasi角点生成rBRIEF描述符" style="max-width:100%;height:auto" /></div>
+
 2. **标准ORB**：由**OrientedFAST**角点（含Harris响应值筛选）生成**rBRIEF**描述符
-	标准ORB 图
+
+<div align="center"><img src="/images/src/RAW%E5%9F%9F%E5%A4%9A%E5%B8%A7%E8%9E%8D%E5%90%88%E6%8B%8D%E7%85%A7%E7%AE%97%E6%B3%95%E4%B8%AD%E7%9A%84%E5%9B%BE%E5%83%8F%E9%85%8D%E5%87%86/%E6%A0%87%E5%87%86ORB.png" alt="标准ORB" style="max-width:100%;height:auto" /></div>
+
 3. **SIFT**描述符计算流程：
-	SIFT 图
+
+<div align="center"><img src="/images/src/RAW%E5%9F%9F%E5%A4%9A%E5%B8%A7%E8%9E%8D%E5%90%88%E6%8B%8D%E7%85%A7%E7%AE%97%E6%B3%95%E4%B8%AD%E7%9A%84%E5%9B%BE%E5%83%8F%E9%85%8D%E5%87%86/SIFT.png" alt="SIFT" style="max-width:100%;height:auto" /></div>
+
 4. LK光流法
-	LK-光流法 图
+
+<div align="center"><img src="/images/src/RAW%E5%9F%9F%E5%A4%9A%E5%B8%A7%E8%9E%8D%E5%90%88%E6%8B%8D%E7%85%A7%E7%AE%97%E6%B3%95%E4%B8%AD%E7%9A%84%E5%9B%BE%E5%83%8F%E9%85%8D%E5%87%86/LK-%E5%85%89%E6%B5%81%E6%B3%95.png" alt="LK-光流法" style="max-width:100%;height:auto" /></div>

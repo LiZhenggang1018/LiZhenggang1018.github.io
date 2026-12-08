@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="flow1" role="img" aria-label="分段式LivePhoto一阶段流程图" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 1468" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">
+<rect x="0" y="0" width="980" height="1468" fill="#ffffff"/>
+<line x1="690" y1="82" x2="690" y2="108" stroke="#9aa0a6" stroke-width="1.6"/>
+<line x1="690" y1="108" x2="686.2" y2="101.0" stroke="#9aa0a6" stroke-width="1.6"/>
+<line x1="690" y1="108" x2="693.8" y2="101.0" stroke="#9aa0a6" stroke-width="1.6"/>
+<line x1="690" y1="230" x2="690" y2="256" stroke="#9aa0a6" stroke-width="1.6"/>
+<line x1="690" y1="256" x2="686.2" y2="249.0" stroke="#9aa0a6" stroke-width="1.6"/>
+<line x1="690" y1="256" x2="693.8" y2="249.0" stroke="#9aa0a6" stroke-width="1.6"/>
+<line x1="690" y1="342" x2="690" y2="368" stroke="#9aa0a6" stroke-width="1.6"/>
+<line x1="690" y1="368" x2="686.2" y2="361.0" stroke="#9aa0a6" stroke-width="1.6"/>
+<line x1="690" y1="368" x2="693.8" y2="361.0" stroke="#9aa0a6" stroke-width="1.6"/>
+<line x1="690" y1="410" x2="690" y2="436" stroke="#9aa0a6" stroke-width="1.6"/>
+<line x1="690" y1="436" x2="686.2" y2="429.0" stroke="#9aa0a6" stroke-width="1.6"/>
+<line x1="690" y1="436" x2="693.8" y2="429.0" stroke="#9aa0a6" stroke-width="1.6"/>
+<text x="698" y="427.0" font-size="12" fill="#bf4520" font-weight="600" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">点击拍照</text>
+<line x1="450" y1="389.0" x2="340" y2="205.0" stroke="#9aa0a6" stroke-width="1.6"/>
+<line x1="340" y1="205.0" x2="346.9" y2="209.1" stroke="#9aa0a6" stroke-width="1.6"/>
+<line x1="340" y1="205.0" x2="340.3" y2="213.0" stroke="#9aa0a6" stroke-width="1.6"/>
+<text x="377.0" y="289.0" font-size="12" fill="#8a6fb0" font-weight="600" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">仅预览</text>
+<line x1="690" y1="558" x2="690" y2="584" stroke="#9aa0a6" stroke-width="1.6"/>
+<line x1="690" y1="584" x2="686.2" y2="577.0" stroke="#9aa0a6" stroke-width="1.6"/>
+<line x1="690" y1="584" x2="693.8" y2="577.0" stroke="#9aa0a6" stroke-width="1.6"/>
+<line x1="690" y1="626" x2="690" y2="652" stroke="#9aa0a6" stroke-width="1.6"/>
+<line x1="690" y1="652" x2="686.2" y2="645.0" stroke="#9aa0a6" stroke-width="1.6"/>
+<line x1="690" y1="652" x2="693.8" y2="645.0" stroke="#9aa0a6" stroke-width="1.6"/>
+<line x1="690" y1="694" x2="690" y2="720" stroke="#9aa0a6" stroke-width="1.6"/>
+<line x1="690" y1="720" x2="686.2" y2="713.0" stroke="#9aa0a6" stroke-width="1.6"/>
+<line x1="690" y1="720" x2="693.8" y2="713.0" stroke="#9aa0a6" stroke-width="1.6"/>
+<line x1="690" y1="762" x2="690" y2="788" stroke="#9aa0a6" stroke-width="1.6"/>
+<line x1="690" y1="788" x2="686.2" y2="781.0" stroke="#9aa0a6" stroke-width="1.6"/>
+<line x1="690" y1="788" x2="693.8" y2="781.0" stroke="#9aa0a6" stroke-width="1.6"/>
+<line x1="690" y1="874" x2="690" y2="900" stroke="#9aa0a6" stroke-width="1.6"/>
+<line x1="690" y1="900" x2="686.2" y2="893.0" stroke="#9aa0a6" stroke-width="1.6"/>
+<line x1="690" y1="900" x2="693.8" y2="893.0" stroke="#9aa0a6" stroke-width="1.6"/>
+<line x1="690" y1="1004" x2="690" y2="1030" stroke="#9aa0a6" stroke-width="1.6"/>
+<line x1="690" y1="1030" x2="686.2" y2="1023.0" stroke="#9aa0a6" stroke-width="1.6"/>
+<line x1="690" y1="1030" x2="693.8" y2="1023.0" stroke="#9aa0a6" stroke-width="1.6"/>
+<line x1="690" y1="1072" x2="690" y2="1098" stroke="#9aa0a6" stroke-width="1.6"/>
+<line x1="690" y1="1098" x2="686.2" y2="1091.0" stroke="#9aa0a6" stroke-width="1.6"/>
+<line x1="690" y1="1098" x2="693.8" y2="1091.0" stroke="#9aa0a6" stroke-width="1.6"/>
+<line x1="690" y1="1220" x2="690" y2="1246" stroke="#9aa0a6" stroke-width="1.6"/>
+<line x1="690" y1="1246" x2="686.2" y2="1239.0" stroke="#9aa0a6" stroke-width="1.6"/>
+<line x1="690" y1="1246" x2="693.8" y2="1239.0" stroke="#9aa0a6" stroke-width="1.6"/>
+<line x1="690" y1="1350" x2="690" y2="1376" stroke="#9aa0a6" stroke-width="1.6"/>
+<line x1="690" y1="1376" x2="686.2" y2="1369.0" stroke="#9aa0a6" stroke-width="1.6"/>
+<line x1="690" y1="1376" x2="693.8" y2="1369.0" stroke="#9aa0a6" stroke-width="1.6"/>
+<rect x="450" y="40" width="480" height="42" rx="21.0" fill="rgba(47,127,147,0.08)" stroke="#2f7f93" stroke-width="1.4"/>
+<text x="462" y="64" font-size="13" font-weight="600" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">使能 LivePhoto（简称 LP）· 用户进入预览</text>
+<rect x="450" y="108" width="480" height="122" rx="8" fill="#ffffff" stroke="#d8dadd" stroke-width="1"/>
+<rect x="450" y="108" width="4" height="122" rx="2" fill="#4078c0"/>
+<text x="462" y="132" font-size="13" font-weight="600" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">APK 配流 configureStream()</text>
+<text x="462" y="158" font-size="12" fill="#666a70" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">0 个 input 流</text>
+<text x="462" y="176" font-size="12" fill="#666a70" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">多个 output 流：预览流 / LivePhoto 视频流 / 其他常规流（jpeg blob、长</text>
+<text x="462" y="194" font-size="12" fill="#666a70" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">焦导航等）</text>
+<text x="462" y="212" font-size="12" fill="#666a70" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">无需额外配置预览路录制流</text>
+<rect x="450" y="256" width="480" height="86" rx="8" fill="#ffffff" stroke="#d8dadd" stroke-width="1"/>
+<rect x="450" y="256" width="4" height="86" rx="2" fill="#4078c0"/>
+<text x="462" y="280" font-size="13" font-weight="600" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">APK 下发请求 processCaptureRequest()</text>
+<text x="462" y="306" font-size="12" fill="#666a70" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">下发各图像流</text>
+<text x="462" y="324" font-size="12" fill="#666a70" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">下发随帧 metadata（POD 类型，由二阶段算法如 超清/美肤 决定）</text>
+<rect x="450" y="368" width="480" height="42" rx="10" fill="#fdf7ee" stroke="#333333" stroke-width="1.4" stroke-dasharray="2 0"/>
+<text x="462" y="392" font-size="13" font-weight="600" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">用户是否点击拍照？</text>
+<rect x="450" y="436" width="480" height="122" rx="8" fill="#ffffff" stroke="#d8dadd" stroke-width="1"/>
+<rect x="450" y="436" width="4" height="122" rx="2" fill="#2f7f93"/>
+<text x="462" y="460" font-size="13" font-weight="600" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">图像算法后处理模块 · 实时逐帧检测</text>
+<text x="462" y="486" font-size="12" fill="#666a70" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">依据：亮度 luxIndex / 变焦 / 美肤开关 等</text>
+<text x="462" y="504" font-size="12" fill="#666a70" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">决策：是否目标场景（使能分段式 LP）、PipelineType</text>
+<text x="462" y="522" font-size="12" fill="#666a70" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">上报 手机客制化HAL + APK</text>
+<text x="462" y="540" font-size="12" fill="#666a70" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">普通 LP ⇄ 分段式 LP 无缝互切，不重启流</text>
+<rect x="450" y="584" width="480" height="42" rx="8" fill="#ffffff" stroke="#d8dadd" stroke-width="1"/>
+<rect x="450" y="584" width="4" height="42" rx="2" fill="#bf4520"/>
+<text x="462" y="608" font-size="13" font-weight="600" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">环形缓冲取帧 [-45, 0]</text>
+<rect x="450" y="652" width="480" height="42" rx="8" fill="#ffffff" stroke="#d8dadd" stroke-width="1"/>
+<rect x="450" y="652" width="4" height="42" rx="2" fill="#bf4520"/>
+<text x="462" y="676" font-size="13" font-weight="600" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">4K ? 额外 Decode 解码 YUV  :  ≤2K 跳过</text>
+<rect x="450" y="720" width="480" height="42" rx="8" fill="#ffffff" stroke="#d8dadd" stroke-width="1"/>
+<rect x="450" y="720" width="4" height="42" rx="2" fill="#7a8288"/>
+<text x="462" y="744" font-size="13" font-weight="600" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">EIS 计算 warp + crop</text>
+<rect x="450" y="788" width="480" height="86" rx="8" fill="#ffffff" stroke="#d8dadd" stroke-width="1"/>
+<rect x="450" y="788" width="4" height="86" rx="2" fill="#7a8288"/>
+<text x="462" y="812" font-size="13" font-weight="600" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">时空域降噪 · 使能决策</text>
+<text x="462" y="838" font-size="12" fill="#666a70" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">壳温 ≥ 43℃ 关闭，否则开启</text>
+<text x="462" y="856" font-size="12" fill="#666a70" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">开启则关闭 IPE 的 MCTF 模块</text>
+<rect x="450" y="900" width="480" height="104" rx="8" fill="#ffffff" stroke="#d8dadd" stroke-width="1"/>
+<rect x="450" y="900" width="4" height="104" rx="2" fill="#7a8288"/>
+<text x="462" y="924" font-size="13" font-weight="600" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">IPE 后处理</text>
+<text x="462" y="950" font-size="12" fill="#666a70" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">ICA warp&amp;crop（downscale 到 2KLP 1920×1440）</text>
+<text x="462" y="968" font-size="12" fill="#666a70" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">→ 时空域降噪 → 空域降噪 / 色彩校准 / 锐化</text>
+<text x="462" y="986" font-size="12" fill="#666a70" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">→ IPE 后续 YUV 算法处理</text>
+<rect x="450" y="1030" width="480" height="42" rx="8" fill="#ffffff" stroke="#d8dadd" stroke-width="1"/>
+<rect x="450" y="1030" width="4" height="42" rx="2" fill="#bf4520"/>
+<text x="462" y="1054" font-size="13" font-weight="600" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">逐帧回 APK（直至 [-45, 45] 序列视频帧）</text>
+<rect x="450" y="1098" width="480" height="122" rx="8" fill="#ffffff" stroke="#d8dadd" stroke-width="1"/>
+<rect x="450" y="1098" width="4" height="122" rx="2" fill="#4078c0"/>
+<text x="462" y="1122" font-size="13" font-weight="600" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">APK 编解码封装</text>
+<text x="462" y="1148" font-size="12" fill="#666a70" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">将 LP 视频帧编入媒体文件</text>
+<text x="462" y="1166" font-size="12" fill="#666a70" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">标注为分段式 LP 文件</text>
+<text x="462" y="1184" font-size="12" fill="#666a70" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">二阶段算法 meta 编入 MetaTrack / 元数据轨</text>
+<text x="462" y="1202" font-size="12" fill="#666a70" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">生成 80 分临时文件</text>
+<rect x="450" y="1246" width="480" height="104" rx="8" fill="#ffffff" stroke="#d8dadd" stroke-width="1"/>
+<rect x="450" y="1246" width="4" height="104" rx="2" fill="#4078c0"/>
+<text x="462" y="1270" font-size="13" font-weight="600" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">封面帧处理</text>
+<text x="462" y="1296" font-size="12" fill="#666a70" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">手机客制化HAL 序列化 + 存盘多帧 RAW + 拍照 metadata</text>
+<text x="462" y="1314" font-size="12" fill="#666a70" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">APK 预览流生成回显 jpeg 作为临时封面帧</text>
+<text x="462" y="1332" font-size="12" fill="#666a70" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">临时封面帧 + 80 分视频帧 打包入相册</text>
+<rect x="450" y="1376" width="480" height="42" rx="21.0" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.4"/>
+<text x="462" y="1400" font-size="13" font-weight="600" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">媒体库生成 80 分临时 LivePhoto 文件</text>
+<rect x="40" y="144.0" width="300" height="122" rx="8" fill="#ffffff" stroke="#d8dadd" stroke-width="1"/>
+<rect x="40" y="144.0" width="4" height="122" rx="2" fill="#8a6fb0"/>
+<text x="52" y="168.0" font-size="13" font-weight="600" fill="#333333" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">仅预览（不点拍照）</text>
+<text x="52" y="194.0" font-size="12" fill="#666a70" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">每帧 LP 视频帧不回 APK，仅回 err 码</text>
+<text x="52" y="212.0" font-size="12" fill="#666a70" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">释放 (-max, -46] 帧</text>
+<text x="52" y="230.0" font-size="12" fill="#666a70" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">(-45, 0] 帧存入 HAL 环形缓冲；随帧 meta 一</text>
+<text x="52" y="248.0" font-size="12" fill="#666a70" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">并入缓冲</text>
+</svg>

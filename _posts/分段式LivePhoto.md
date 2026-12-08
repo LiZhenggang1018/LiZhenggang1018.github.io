@@ -54,6 +54,64 @@ LivePhoto格式示意.jpg
 
 苹果LivePhoto格式示意.jpg
 
+### LivePhoto文件格式详解（以 iPhone 为例）
+
+#### 一、基本结构：一对文件 + 共享标识符
+
+iPhone 的 Live Photo 在文件系统层面**不是单个文件**，而是**两个独立文件通过元数据关联**而成：
+
+| 组成部分 | 格式 | 典型文件名 | 作用 |
+| --- | --- | --- | --- |
+| 静态照片 | HEIC（HEIF 容器）或 JPEG | IMG_0001.HEIC | 相册中显示的主画面（封面帧） |
+| 动态视频 | QuickTime MOV | IMG_0001.MOV | 快门前后各约 1.5 秒的动态画面 + 声音 |
+| 关联标识 | 嵌入两侧元数据 | — | 将照片与视频绑定为一个 Live Photo |
+
+在 PhotoKit 中，二者对应同一个 `PHAsset`，包含两个 `PHAssetResource`（`.photo` 与 `.pairedVideo`）。系统据此在相册中呈现为"一张"Live Photo。
+
+#### 二、关联机制：Content Identifier（内容标识符）
+
+照片与视频通过一个**共享的唯一标识符（content identifier，一个 UUID）**关联：
+
+- **视频侧（MOV）**：写入 QuickTime metadata 的键 `com.apple.quicktime.content.identifier`（AVFoundation 常量 `AVMetadataQuickTimeMetadataKeyContentIdentifier`）。
+- **照片侧（HEIC/JPEG）**：同一标识符写入静态图像的 **EXIF MakerNote**（`kCGImagePropertyExifMakerNote`）中。
+
+两侧值相同，系统据此把两个文件识别为一张 Live Photo。若该关联被破坏（如仅分享/备份了其中一个文件），照片仍可正常显示，但长按不再播放动态。
+
+> 注：照片侧 MakerNote 内的具体 tag 编号，Apple 未公开官方规范，业界主要依据 ExifTool（`Apple.pm`）的逆向定义，不同 iOS 版本可能存在差异，撰写/解析时应以实际抓取为准。
+
+#### 三、常见参数
+
+| 参数 | 典型值 | 说明 |
+| --- | --- | --- |
+| 视频时长 | 约 3 秒 | 快门前后各约 1.5 秒，拍照瞬间居中 |
+| 帧率 | 约 15 fps | 低于常规视频 |
+| 音频 | 带同步音频（AAC） | 录制环境声 |
+| 视频编码 | 以 HEVC(H.265) 为主，兼容 H.264 | — |
+| 照片编码 | HEIC（HEVC 帧内编码）或 JPEG | 新机型默认 HEIC |
+| 视频分辨率 | 低于静态照片 | 动态画面比静帧略"软" |
+| 文件体积 | 约为普通照片的 2–3 倍 | 12MP 静帧约 3–5MB，Live 整体约 7–12MB |
+
+#### 四、iOS 双文件 vs Android 单文件内嵌
+
+与 Apple 的"双文件 + 标识符"不同，Android 阵营（Google Motion Photo、Samsung、小米/vivo 等）普遍采用**单文件内嵌**方案：一张 JPEG/HEIC 文件尾部直接追加一段 MP4 视频，通过 XMP 字段标识内嵌视频位置：
+
+- `GCamera:MicroVideoOffset`：内嵌视频相对文件末尾的偏移（v1）。
+- `Container:Directory`：描述内嵌资源目录（v2/v3，支持 HEIC 内嵌）。
+
+| 维度 | Apple 双文件（HEIC + MOV） | Android 单文件内嵌（JPEG/HEIC + 内嵌 MP4） |
+| --- | --- | --- |
+| 结构 | 两个文件 + 共享标识符 | 单个文件内嵌视频 |
+| 分享/传输兼容性 | 较差：部分应用会拆成静态图，丢失动态 | 较好：单文件不易丢失内嵌视频 |
+| 跨平台识别 | 仅 Apple 生态原生识别 | 需支持 Motion Photo 规范的解析器 |
+| 编辑灵活性 | 照片、视频可独立处理 | 需专用工具拆分 |
+| 备份 | 需成对备份并保持关联 | 单文件即完整 |
+
+#### 五、小结
+
+- iPhone Live Photo = **HEIC 封面帧 + MOV 视频 + 共享 content identifier**。
+- 绑定靠"照片侧 EXIF MakerNote ↔ 视频侧 QuickTime content.identifier"两侧一致的 UUID。
+- 相比 Android 单文件内嵌方案，Apple 双文件方案便于照片/视频独立编解码，但在分享与备份环节更容易丢失关联。
+
 ## 典型Live流算法的性能
 
 针对1920*1440（默认尺寸@2K 4:3） NV21输入，算法的性能预估数据

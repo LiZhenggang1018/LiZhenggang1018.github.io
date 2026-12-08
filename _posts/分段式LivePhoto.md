@@ -53,26 +53,28 @@ LivePhoto格式示意.jpg
 
 当UX上使能LivePhoto（简称LP）功能时：用户打开相机进入预览，点击拍照生成LivePhoto文件时：
 
-1. APK在配流/ configureStream时：（与传统LivePhoto流程基本一致）配置：
-	- 0个input流，
-	- 多个output流，output流含预览流，LivePhoto视频流（YCBCR_420_888）（以及我们特性不关注的其他常规流如：拍照jpeg blob格式流、长焦高倍率导航PIP流等）  
-	- 不需要额外配置预览路的录制流（用于录制临时分享用LivePhoto视频帧）。
-2. APK在下发处理请求/ processCaptureRequest时：
-	- 下发配流时约定的各图像流，
-	- 下发各分段式二阶段算法需求的随帧metadata（POD类型，由二阶段部署算法如：YUV多帧融合超清/美肤等决定）。
+1. APK在配流/ configureStream()时：（与传统LivePhoto流程基本一致）配置：
+	- 0个input流
+	- 多个output流，含：预览流，LivePhoto视频流，以及我们特性不关注的其他常规流如：拍照jpeg blob格式流、长焦高倍率导航流等
+	- 不需要额外配置预览路的录制流（用于录制临时分享用LivePhoto视频帧）
+2. APK在下发处理请求/ processCaptureRequest()时：
+	- 下发配流时约定的各图像流
+	- 下发各分段式二阶段算法需求的随帧metadata（POD类型，由二阶段部署算法如：YUV多帧融合超清/美肤 等决定）。
 3. 如果用户不点拍照仅预览时：
 	- 每帧LP视频帧无需给APK回上去，只需要给APK回err码，
-	- 同时（(-max, -46]）视频帧内容release，
+	- 同时HAL将（(-max, -46]）视频帧内容release，
 	- （[-45,0]）LP视频帧存入HAL环形缓冲区/CircularQueue。
 	- 随帧metadata由对应计算模块（手机客制化HAL\HAL\图像算法后处理模块）赋值（随帧meta同样存于环形缓冲区）。
 4. 如果用户点击拍照时：
-	1. 在预览流或检测流上图像算法后处理模块挂载的实时逐帧检测模块，根据如亮度luxIndex、ZoomRatio、美肤UX开关等（YUV多帧融合超清/美肤算法要求的）条件，决策本次拍照是否使能分段式LivePhoto：
-		- 是否是YUV多帧融合超清/美肤的目标场景，
-		- 二阶段的图像算法后处理模块算法的PipelineType），
-		并上报手机客制化HAL+APK。从普通LP（非分段式LP）向分段式LP的双向互切均为seamless切换不需要重启流。
-	2. 环形缓冲区中的视频帧图像（如果为4K，则需要做额外Decode解码。<=2K则不做）逐帧向后送EIS计算warp+crop信息。 
+	1. 在预览流或检测流上图像算法后处理模块挂载的实时逐帧检测模块，根据如亮度luxIndex、ZoomRatio、美肤UX开关等（YUV多帧融合超清/美肤算法要求的）条件，决策：
+		- 是否是二阶段部署算法Y的目标场景，是的话则使能分段式LivePhoto
+		- 二阶段的图像算法后处理模块算法的PipelineType  
+		并上报手机客制化HAL+APK。  
+		从普通LP（非分段式LP）向分段式LP的双向互切均为seamless切换不需要重启流。
+	2. 环形缓冲区中的视频帧图像（如果为4K，则由于前文所示做过MediaCodec的编码压缩，需要做额外Decode解码出YUV。<=2K则不做）逐帧向后送EIS计算warp+crop信息。 
 	3. 自研时空域降噪算法根据亮度条件、仅人像模式下的温控策略（手机壳温>=43度关闭自研时空域降噪算法，小于则打开）等决策是否使能，如使能自研时空域降噪算法时则关闭IPE中MCTF模块。视频帧经IPE_ICA_Warp&Crop（Downscale到1920*1440@2KLP） +自研时空域降噪算法+IPE其他模块（空域降噪，颜色校准+锐化等）+IPE后续YUV算法处理（与非分段式LP场景下的算法保持一致） 
-	4. 最终处理后的LivePhoto视频帧&随帧meta逐帧给APK回上去，直至满足本次拍照的（如[-45,45]）序列视频帧。APK中编解码模块将LivePhoto视频帧编入媒体文件。当本次LivePhoto拍照为分段式LivePhoto时，需额外：
+	4. 最终处理后的LivePhoto视频帧&随帧meta逐帧给APK回上去，直至满足本次拍照的（如[-45,45]）序列视频帧。APK中编解码模块将LivePhoto视频帧编入媒体文件。
+		当本次LivePhoto拍照为分段式LivePhoto时，需额外：
 		- 标记此LivePhoto媒体文件为分段式LivePhoto文件；
 		- 将LivePhoto视频帧的二阶段算法所需的元数据随当帧视频帧一起编入LivePhoto媒体文件的MetaTrack/元数据轨中。
 		最终媒体库生成80分临时LivePhoto文件。   
@@ -81,7 +83,6 @@ LivePhoto格式示意.jpg
 ## 二阶段
 
 用户退出相机后，在相册已保存的80分LP文件还未处理成100分LP时，用户立即进入相册查看、相册（点击或左右切换）播放、导出、通过相册APK或者三方APK来分享、息屏充电时， 有如下情况：
-
 ### 一、正常离线后处理
 
 用户息屏、充电等常见场景，此时APK+分段式触发引擎（根据调度策略）可以保证触发离线的二阶段后处理，将处理后的100分效果媒体文件替换原有80分文件做最终相册存盘或分享。  

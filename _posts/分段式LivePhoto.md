@@ -51,7 +51,8 @@
    - 释放环形缓冲、解除录制状态，相机回到普通预览。
    - （可选）后台再对成片做 AI 画质增强（超分/降噪/去模糊）。
 
-普通LivePhoto_高通平台.jpg
+<div align="center"><img src="/images/src/%E5%88%86%E6%AE%B5%E5%BC%8FLivePhoto/%E6%99%AE%E9%80%9ALivePhoto_%E9%AB%98%E9%80%9A%E5%B9%B3%E5%8F%B0.jpg" alt="普通LivePhoto_高通平台" style="max-width:100%;height:auto" /></div>
+
 
 其中：LivePhoto的视频帧中包含历史回溯帧（对于一个3s时长的live，包含以拍照时刻为原点的±1.5s的视频帧，±45帧共计90帧live视频帧@30FPS）
 
@@ -61,14 +62,17 @@
 
 针对4K 8KLive，可以考虑将缓存历史帧移出HAL（不再由HAL缓存，而是由相机Framework来缓存），由相机Framework中的MediaCodec将YUV做（传统的IPB帧编码，或者可选的HEIF全I帧编码）编码压缩后，内存中以HEVC压缩码流存储（2个1s定长的 GOP 码流来保证回溯-1.5s的历史帧）
 
-FWK缓存LivePhoto历史帧.jpg
+<div align="center"><img src="/images/src/%E5%88%86%E6%AE%B5%E5%BC%8FLivePhoto/FWK%E7%BC%93%E5%AD%98LivePhoto%E5%8E%86%E5%8F%B2%E5%B8%A7.jpg" alt="FWK缓存LivePhoto历史帧" style="max-width:100%;height:auto" /></div>
+
 
 ## LivePhoto文件格式
 最终生成的LivePhoto文件格式如下：
 
-LivePhoto格式示意.jpg
+<div align="center"><img src="/images/src/%E5%88%86%E6%AE%B5%E5%BC%8FLivePhoto/LivePhoto%E6%A0%BC%E5%BC%8F%E7%A4%BA%E6%84%8F.jpg" alt="LivePhoto格式示意" style="max-width:100%;height:auto" /></div>
 
-苹果LivePhoto格式示意.jpg
+
+<div align="center"><img src="/images/src/%E5%88%86%E6%AE%B5%E5%BC%8FLivePhoto/%E8%8B%B9%E6%9E%9CLivePhoto%E6%A0%BC%E5%BC%8F%E7%A4%BA%E6%84%8F.jpg" alt="苹果LivePhoto格式示意" style="max-width:100%;height:auto" /></div>
+
 
 ### LivePhoto文件格式详解（以 iPhone 为例）
 
@@ -150,9 +154,12 @@ iPhone 的 Live Photo 在文件系统层面**不是单个文件**，而是**两�
 # 分段式LP 软件方案
 
 ## 分段式LP 框架图
-分段式LivePhoto_高通平台.jpg
 
-分段式LivePhoto_MTK人像模式.jpg
+<div align="center"><img src="/images/src/%E5%88%86%E6%AE%B5%E5%BC%8FLivePhoto/%E5%88%86%E6%AE%B5%E5%BC%8FLivePhoto_%E9%AB%98%E9%80%9A%E5%B9%B3%E5%8F%B0.jpg" alt="分段式LivePhoto_高通平台" style="max-width:100%;height:auto" /></div>
+
+
+<div align="center"><img src="/images/src/%E5%88%86%E6%AE%B5%E5%BC%8FLivePhoto/%E5%88%86%E6%AE%B5%E5%BC%8FLivePhoto_MTK%E4%BA%BA%E5%83%8F%E6%A8%A1%E5%BC%8F.jpg" alt="分段式LivePhoto_MTK人像模式" style="max-width:100%;height:auto" /></div>
+
 
 ## 一阶段
 
@@ -247,7 +254,8 @@ iPhone 的 Live Photo 在文件系统层面**不是单个文件**，而是**两�
 
 # 哪些算法可以部署在分段式二阶段
 
-高通平台IPE模块.jpg
+<div align="center"><img src="/images/src/%E5%88%86%E6%AE%B5%E5%BC%8FLivePhoto/%E9%AB%98%E9%80%9A%E5%B9%B3%E5%8F%B0IPE%E6%A8%A1%E5%9D%97.jpg" alt="高通平台IPE模块" style="max-width:100%;height:auto" /></div>
+
 
 结论：
 
@@ -300,7 +308,8 @@ iPhone 的 Live Photo 在文件系统层面**不是单个文件**，而是**两�
 
 但采用分段式LivePhoto，会与松手即播产生冲突。
 
-松手即播示意.jpg
+<div align="center"><img src="/images/src/%E5%88%86%E6%AE%B5%E5%BC%8FLivePhoto/%E6%9D%BE%E6%89%8B%E5%8D%B3%E6%92%AD%E7%A4%BA%E6%84%8F.jpg" alt="松手即播示意" style="max-width:100%;height:auto" /></div>
+
 
 结论：
 

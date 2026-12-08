@@ -332,7 +332,8 @@ iPhone 的 Live Photo 在文件系统层面**不是单个文件**，而是**两�
 
 但此时需注意：二阶段部署的后处理yuv算法，此算法只能处理不带水印的完整原始图，不能处理带了水印之后的图。
 
-异形水印示意.jpg
+<div align="center"><img src="/images/src/%E5%88%86%E6%AE%B5%E5%BC%8FLivePhoto/%E5%BC%82%E5%BD%A2%E6%B0%B4%E5%8D%B0%E7%A4%BA%E6%84%8F.heic" alt="异形水印示意" style="max-width:100%;height:auto" /></div>
+
 
 结论：
 

@@ -158,8 +158,6 @@ iPhone 的 Live Photo 在文件系统层面**不是单个文件**，而是**两�
 
 当UX上使能LivePhoto（简称LP）功能时：用户打开相机进入预览，点击拍照生成LivePhoto文件时：
 
-<div align="center"><img src="/images/src/%E5%88%86%E6%AE%B5%E5%BC%8FLivePhoto/%E4%B8%80%E9%98%B6%E6%AE%B5%E6%B5%81%E7%A8%8B%E5%9B%BE.svg" alt="分段式LivePhoto一阶段流程图" style="max-width:100%;height:auto" /></div>
-
 1. APK在配流/ configureStream()时：（与传统LivePhoto流程基本一致）配置：
 	- 0个input流
 	- 多个output流，含：预览流，LivePhoto视频流，以及我们特性不关注的其他常规流如：拍照jpeg blob格式流、长焦高倍率导航流等

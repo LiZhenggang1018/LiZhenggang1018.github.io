@@ -60,11 +60,20 @@
 ## 传统Livephoto常驻内存优化
 对于2KLive ， 4KLive， 8KLive；此缓存历史帧会占据较大内存。以2K == 1920*1440 NV21为例，分别为：186MB, 746MB, 2985MB;
 
-针对4K 8KLive，可以考虑将缓存历史帧移出HAL（不再由HAL缓存，而是由相机Framework来缓存），由相机Framework中的MediaCodec将YUV做（传统的IPB帧编码，或者可选的HEIF全I帧编码）编码压缩后，内存中以HEVC压缩码流存储（2个1s定长的 GOP 码流来保证回溯-1.5s的历史帧）
+针对4K 8KLive，可以考虑将缓存历史帧从的YUV先做编码压缩，然后缓存到内存中，这样可以降低相机的运行时常驻内存。
+YUV的编码压缩可以在2处做：
+1. HAL的OFE之后，IPE之前做编解码。
+	- 好处：防抖的warp通路变化最小，仍在HAL处理。
+	- 坏处：HAL额外引入编解码模块，编解码模块自身也会引入常驻内存。
+2. 在FWK中做编解码
+	- 好处：FWK原本就有编解码模块，无需额外引入
+	- 坏处：由于缓存历史帧的模块移到了FWK，防抖的warp操作需要后移到FWK做完解码之后，在FWK进程中执行warp  
+考虑方案2，缓存历史帧移出HAL（不再由HAL缓存，而是由相机Framework来缓存），由相机Framework中的MediaCodec将YUV做（传统的IPB帧编码，或者可选的HEIF全I帧编码）编码压缩后，内存中以HEVC压缩码流存储（2个1s定长的 GOP 码流来保证回溯-1.5s的历史帧）
 
 <div align="center"><img src="/images/src/%E5%88%86%E6%AE%B5%E5%BC%8FLivePhoto/FWK%E7%BC%93%E5%AD%98LivePhoto%E5%8E%86%E5%8F%B2%E5%B8%A7.jpg" alt="FWK缓存LivePhoto历史帧" style="max-width:100%;height:auto" /></div>
 
-
+对于全I帧编码，一张NV21压缩后得到的I帧码流文件大小仅为NV21的1/13；  
+若是采用IPB编码，文件size更小（45帧缓存历史帧约等于1.5s 2K规格 录制的mp4文件大小）  
 ## LivePhoto文件格式
 最终生成的LivePhoto文件格式如下：
 

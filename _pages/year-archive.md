@@ -15,7 +15,6 @@ redirect_from:
 - [分段式拍照&视频软件架构](https://github.com/LiZhenggang1018/LiZhenggang1018.github.io/blob/master/_posts/分段式拍照%26视频软件架构.md)
 - [RAW域多帧融合拍照算法中的图像配准](https://github.com/LiZhenggang1018/LiZhenggang1018.github.io/blob/master/_posts/RAW域多帧融合拍照算法中的图像配准.md)
 - [可变光圈](https://github.com/LiZhenggang1018/LiZhenggang1018.github.io/blob/master/_posts/可变光圈.md)
-- [高通平台面阵多光谱](https://github.com/LiZhenggang1018/LiZhenggang1018.github.io/blob/master/_posts/高通平台面阵多光谱.md)
 
 ## 【C++】
 
